@@ -1,0 +1,293 @@
+import { Eye, Heart, LayoutGrid, ShoppingBag } from "lucide-react";
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import { isVariable, type Product } from "../data/products";
+import { isEmail, cn, formatPriceRange, formatPrice } from "../lib/utils";
+import { useStore } from "../store/useStore";
+import { Modal } from "./Modal";
+import { SmartImage } from "./SmartImage";
+
+export function PriceBlock({
+  product,
+  className,
+  showDiscount = true,
+}: {
+  product: Product;
+  className?: string;
+  showDiscount?: boolean;
+}) {
+  return (
+    <div className={cn("flex flex-wrap items-baseline gap-x-2 gap-y-1 text-[13px]", className)}>
+      <span className="font-medium text-ink">
+        {formatPriceRange(product.price, product.priceMax)}
+      </span>
+      {product.oldPrice && (
+        <span className="text-[11px] text-muted line-through">{formatPrice(product.oldPrice)}</span>
+      )}
+      {showDiscount && product.discountPct && (
+        <span className="text-[10px] font-semibold uppercase tracking-label text-coral">
+          -{product.discountPct}%
+        </span>
+      )}
+    </div>
+  );
+}
+
+export function BadgeRow({ product }: { product: Product }) {
+  return (
+    <div className="pointer-events-none absolute right-2 top-2 z-10 flex max-w-[calc(100%-16px)] flex-wrap justify-end gap-1">
+      {product.outOfStock && (
+        <span className="border border-line bg-white/90 px-1.5 py-1 text-[9px] font-semibold uppercase leading-none tracking-label text-muted">
+          Out of stock
+        </span>
+      )}
+      {product.badges.map((badge) => {
+        const isSale = badge.startsWith("-");
+        return (
+          <span
+            key={badge}
+            className={cn(
+              "border bg-white/90 px-1.5 py-1 text-[9px] font-semibold uppercase leading-none tracking-label",
+              isSale ? "border-coral text-coral" : "border-ink text-ink"
+            )}
+          >
+            {badge}
+          </span>
+        );
+      })}
+    </div>
+  );
+}
+
+export function StockBar({ product }: { product: Product }) {
+  if (!product.stock) return null;
+  const { sold, available } = product.stock;
+  const total = sold + available || 1;
+  return (
+    <div className="mt-3">
+      <div className="h-[3px] w-full bg-line" role="presentation">
+        <div
+          className="h-full bg-coral"
+          style={{ width: `${Math.min(100, Math.max(0, (sold / total) * 100))}%` }}
+        />
+      </div>
+      <p className="mt-1.5 text-[9px] font-medium uppercase tracking-wide2 text-muted">
+        Sold: {sold} <span className="mx-1 text-line">|</span> Available: {available}
+      </p>
+    </div>
+  );
+}
+
+export function NotifyModal({
+  product,
+  open,
+  onClose,
+}: {
+  product: Product;
+  open: boolean;
+  onClose: () => void;
+}) {
+  const [email, setEmail] = useState("");
+  const [error, setError] = useState("");
+  const toast = useStore((s) => s.toast);
+
+  const submit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!isEmail(email)) {
+      setError("Enter a valid email address.");
+      return;
+    }
+    setError("");
+    setEmail("");
+    onClose();
+    toast(`We'll email you when ${product.name} is back in stock.`);
+  };
+
+  return (
+    <Modal open={open} onClose={onClose} title="Notify me" widthClass="max-w-md">
+      <form onSubmit={submit} className="p-6" noValidate>
+        <p className="text-[12px] leading-relaxed text-muted">
+          Leave your email and we will let you know the moment this piece is available again.
+        </p>
+        <p className="mt-4 text-[12px] font-medium">{product.name}</p>
+        <label htmlFor={`notify-${product.id}`} className="field-label mt-5">
+          Your email
+        </label>
+        <input
+          id={`notify-${product.id}`}
+          type="email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          className="field"
+          placeholder="you@example.com"
+          aria-invalid={Boolean(error)}
+          aria-describedby={error ? `notify-error-${product.id}` : undefined}
+        />
+        {error && (
+          <p id={`notify-error-${product.id}`} role="alert" className="mt-2 text-[11px] text-coral">
+            {error}
+          </p>
+        )}
+        <button type="submit" className="btn-primary mt-5 w-full">
+          Notify me
+        </button>
+      </form>
+    </Modal>
+  );
+}
+
+export function ProductCard({ product }: { product: Product }) {
+  const wishlist = useStore((s) => s.wishlist);
+  const toggleWishlist = useStore((s) => s.toggleWishlist);
+  const setQuickView = useStore((s) => s.setQuickView);
+  const addToCart = useStore((s) => s.addToCart);
+  const setCartOpen = useStore((s) => s.setCartOpen);
+  const [notifyOpen, setNotifyOpen] = useState(false);
+
+  const saved = wishlist.includes(product.id);
+  const needsSizeChoice = isVariable(product);
+
+  const handleAdd = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (product.outOfStock) {
+      setNotifyOpen(true);
+      return;
+    }
+    if (needsSizeChoice) {
+      setQuickView(product.id);
+      return;
+    }
+    addToCart(product, product.sizes[0], product.colors?.[0]?.name, 1);
+    setCartOpen(true);
+  };
+
+  const actionClass =
+    "flex h-9 min-w-0 flex-1 items-center justify-center gap-1.5 bg-white px-2 text-[11px] font-semibold uppercase tracking-[0.02em] text-ink transition-colors duration-200 hover:bg-ink hover:text-white";
+
+  return (
+    <article className="group relative flex h-full flex-col bg-white">
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 -left-px right-0 z-20 border border-transparent transition-colors duration-300 group-hover:border-ink"
+      />
+      <div className="relative">
+        <Link
+          to={`/product/${product.slug}`}
+          aria-label={`${product.brand} ${product.name}`}
+          className="block"
+        >
+          <div className="relative aspect-[300/465] overflow-hidden bg-[#f3f3f3]">
+            <SmartImage
+              src={product.images.front}
+              alt={`${product.brand} ${product.name}`}
+              wrapperClassName="absolute inset-0 h-full w-full"
+              imgClassName={cn(product.outOfStock && "opacity-80 saturate-50")}
+              sizesAttr="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 20vw"
+            />
+            <div className="absolute inset-0 opacity-0 transition-opacity duration-500 ease-out group-hover:opacity-100 group-focus-within:opacity-100">
+              <SmartImage
+                src={product.images.back}
+                alt=""
+                wrapperClassName="absolute inset-0 h-full w-full"
+                imgClassName={cn(product.outOfStock && "saturate-50")}
+                sizesAttr="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 20vw"
+              />
+            </div>
+          </div>
+          <BadgeRow product={product} />
+        </Link>
+
+        <button
+          type="button"
+          onClick={(e) => {
+            e.preventDefault();
+            toggleWishlist(product.id);
+          }}
+          aria-label={saved ? "Remove from wishlist" : "Add to wishlist"}
+          aria-pressed={saved}
+          className={cn(
+            "absolute left-2 top-2 z-10 flex h-8 w-8 items-center justify-center text-ink transition-opacity duration-300 hover:text-coral group-hover:opacity-100 group-focus-within:opacity-100",
+            saved ? "opacity-100" : "opacity-0"
+          )}
+        >
+          <Heart size={17} strokeWidth={1.4} className={saved ? "fill-coral text-coral" : ""} />
+        </button>
+
+        <div className="card-actions absolute inset-x-1 bottom-1 z-10 flex translate-y-2 gap-1 opacity-0 transition-all duration-300 ease-out group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100">
+          <button
+            type="button"
+            onClick={(e) => {
+              e.preventDefault();
+              setQuickView(product.id);
+            }}
+            aria-label="Quick view"
+            className={actionClass}
+          >
+            <Eye size={14} strokeWidth={1.5} className="shrink-0" />
+            <span className="card-action-label truncate">Quick view</span>
+          </button>
+          {needsSizeChoice && !product.outOfStock ? (
+            <Link to={`/product/${product.slug}`} aria-label="Select options" className={actionClass}>
+              <LayoutGrid size={12} strokeWidth={1.8} className="shrink-0" />
+              <span className="card-action-label truncate">Select options</span>
+            </Link>
+          ) : (
+            <button
+              type="button"
+              onClick={handleAdd}
+              aria-label={product.outOfStock ? "Notify me" : "Add to cart"}
+              className={actionClass}
+            >
+              <ShoppingBag size={13} strokeWidth={1.5} className="shrink-0" />
+              <span className="card-action-label truncate">
+                {product.outOfStock ? "Notify me" : "Add to cart"}
+              </span>
+            </button>
+          )}
+        </div>
+      </div>
+
+      <Link
+        to={`/product/${product.slug}`}
+        className="flex flex-1 flex-col px-4 pb-5 pt-4"
+      >
+        {product.colors && product.colors.length > 1 && (
+          <div className="mb-3 flex items-center gap-1.5">
+            {product.colors.slice(0, 5).map((c) => (
+              <span
+                key={c.name}
+                title={c.name}
+                aria-label={c.name}
+                className="h-3.5 w-3.5 rounded-full border border-line"
+                style={{ backgroundColor: c.hex }}
+              />
+            ))}
+          </div>
+        )}
+        <div className="flex items-center justify-between gap-2">
+          <span className="text-[10px] font-medium uppercase tracking-[0.04em] text-ink/70">
+            {product.brand}
+          </span>
+          {product.rating && (
+            <span className="whitespace-nowrap text-[10px] font-medium text-ink">
+              <span className="mr-0.5 text-coral">★</span>
+              {product.rating.toFixed(1)}
+            </span>
+          )}
+        </div>
+        <h3 className="mt-1.5 text-[13px] font-medium leading-snug text-ink">{product.name}</h3>
+        <p className="clamp-3 mt-2 text-[11px] leading-[1.6] text-muted">{product.description}</p>
+        <div className="mt-auto pt-3">
+          <PriceBlock product={product} showDiscount={false} className="text-[12px]" />
+          <StockBar product={product} />
+        </div>
+      </Link>
+
+      {notifyOpen && (
+        <NotifyModal product={product} open={notifyOpen} onClose={() => setNotifyOpen(false)} />
+      )}
+      {saved && <span className="sr-only">Saved to wishlist</span>}
+    </article>
+  );
+}
