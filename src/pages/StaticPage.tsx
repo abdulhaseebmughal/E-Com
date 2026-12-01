@@ -97,7 +97,7 @@ const PAGES: Record<Kind, PageContent> = {
         heading: "Working at MODERNO",
         paragraphs: [
           "We hire slowly and invest in the people who join us. Everyone works closely with the collection, whether they are cutting a pattern, styling a shoot or advising a client.",
-          "Our studio is in New York, with flexible hybrid arrangements for office-based roles. We offer competitive pay, generous product allowance and a genuine commitment to development.",
+          "Our studio is in Karachi, with flexible hybrid arrangements for office-based roles. We offer competitive pay, generous product allowance and a genuine commitment to development.",
         ],
       },
       {
@@ -140,7 +140,7 @@ const PAGES: Record<Kind, PageContent> = {
       {
         heading: "Liability and governing law",
         paragraphs: [
-          "Nothing in these terms limits liability that cannot be limited by law. Subject to that, our liability is limited to the value of the products you purchased. These terms are governed by the laws of the State of New York.",
+          "Nothing in these terms limits liability that cannot be limited by law. Subject to that, our liability is limited to the value of the products you purchased. These terms are governed by the laws of Pakistan.",
         ],
       },
     ],

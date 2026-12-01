@@ -116,10 +116,14 @@ export function Contacts() {
           <div className="space-y-7">
             <div>
               <h2 className={contactHeading}>Address</h2>
-              <p className={`${contactRow} mt-3`}>
-                <MapPin size={15} strokeWidth={1.5} className="text-coral" aria-hidden="true" />
-                {SITE.contactAddress}
-              </p>
+              <div className="mt-3 space-y-3">
+                {SITE.addresses.map((address) => (
+                  <p key={address} className={contactRow}>
+                    <MapPin size={15} strokeWidth={1.5} className="shrink-0 text-coral" aria-hidden="true" />
+                    {address}
+                  </p>
+                ))}
+              </div>
             </div>
 
             <div>
@@ -128,7 +132,7 @@ export function Contacts() {
                 {SITE.phones.map((phone) => (
                   <p key={phone} className={contactRow}>
                     <Phone size={15} strokeWidth={1.5} className="text-coral" aria-hidden="true" />
-                    <a href={`tel:+1${phone.replace(/\D/g, "")}`} className="transition-colors duration-300 hover:text-ink">
+                    <a href={`tel:+${phone.replace(/\D/g, "")}`} className="transition-colors duration-300 hover:text-ink">
                       {phone}
                     </a>
                   </p>

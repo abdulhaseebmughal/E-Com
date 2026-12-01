@@ -6,7 +6,7 @@ import { ProductCarousel } from "../components/Carousel";
 import { Collapse } from "../components/Collapse";
 import { useGarmentVariants, VariantLayers } from "../components/GarmentVariants";
 import { Modal } from "../components/Modal";
-import { NotifyModal, ProductCard, StockBar } from "../components/ProductCard";
+import { NotifyModal, ProductCard, StockBadge, StockBar } from "../components/ProductCard";
 import { PageMeta } from "../components/PageMeta";
 import { Breadcrumb } from "../components/SectionTitle";
 import { SizeGuideModal } from "../components/SizeGuide";
@@ -223,10 +223,7 @@ export function ProductDetail() {
   };
 
   const handleAdd = () => {
-    if (product.outOfStock) {
-      setNotifyOpen(true);
-      return;
-    }
+    if (product.outOfStock) return;
     if (missingSelection()) return;
     addToCart(product, size || product.sizes[0], color || product.colors?.[0]?.name, qty);
     setCartOpen(true);
@@ -512,9 +509,15 @@ export function ProductDetail() {
                 <Plus size={14} strokeWidth={1.5} />
               </button>
             </div>
-            <button type="button" onClick={handleAdd} className="btn-primary h-12 min-w-[200px] flex-1 px-10 sm:flex-none">
-              {product.outOfStock ? "Notify me" : "Add to cart"}
+            <button
+              type="button"
+              onClick={handleAdd}
+              disabled={product.outOfStock}
+              className="btn-primary h-12 min-w-[200px] flex-1 px-10 disabled:cursor-not-allowed disabled:border-line disabled:bg-line disabled:text-muted sm:flex-none"
+            >
+              Add to cart
             </button>
+            <StockBadge product={product} />
           </div>
 
           <div className="mt-5 flex flex-wrap items-center gap-x-7 gap-y-3 text-[11px] font-semibold uppercase tracking-[0.04em]">

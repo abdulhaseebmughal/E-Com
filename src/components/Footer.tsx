@@ -1,7 +1,6 @@
 import { Instagram, Youtube } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { ASSETS } from "../data/assets";
 import { FOOTER_LINKS, SITE } from "../data/site";
 import { cn, isEmail } from "../lib/utils";
 import { useStore } from "../store/useStore";
@@ -33,16 +32,41 @@ export const SOCIALS = {
   whatsapp: { Icon: WhatsAppIcon, label: "WhatsApp", href: SITE.socials.whatsapp },
 };
 
+/**
+ * Accepted Pakistani payment services and banks. Shown as brand coloured wordmark tiles;
+ * to use official logo files instead, add an `image` to an entry and render it here.
+ */
+const PAKISTANI_PAYMENTS: { name: string; label: string; bg: string; fg: string; className?: string }[] = [
+  { name: "Easypaisa", label: "easypaisa", bg: "#3fae49", fg: "#ffffff", className: "lowercase" },
+  { name: "JazzCash", label: "JazzCash", bg: "#ffcb05", fg: "#c8102e" },
+  { name: "Meezan Bank", label: "Meezan Bank", bg: "#6f2c91", fg: "#ffffff" },
+  { name: "Bank Al Habib", label: "Bank Al Habib", bg: "#00693e", fg: "#ffffff" },
+  { name: "HBL", label: "HBL", bg: "#00856f", fg: "#ffffff", className: "tracking-[0.08em]" },
+  { name: "UBL", label: "UBL", bg: "#0067b1", fg: "#ffffff", className: "tracking-[0.08em]" },
+  { name: "Bank Alfalah", label: "Bank Alfalah", bg: "#e31b23", fg: "#ffffff" },
+  { name: "MCB", label: "MCB", bg: "#00843d", fg: "#ffffff", className: "tracking-[0.08em]" },
+];
+
 export function PaymentBadges() {
   return (
-    <img
-      src={ASSETS.payments}
-      alt="Accepted payments: American Express, Apple Pay, Google Pay, Maestro, Mastercard, PayPal, Shop Pay, Visa"
-      width={650}
-      height={48}
-      loading="lazy"
-      className="h-auto w-[325px] max-w-full"
-    />
+    <ul
+      aria-label={`Accepted payments ${PAKISTANI_PAYMENTS.map((p) => p.name).join(" ")}`}
+      className="flex max-w-[360px] flex-wrap gap-1.5"
+    >
+      {PAKISTANI_PAYMENTS.map((p) => (
+        <li
+          key={p.name}
+          title={p.name}
+          className={cn(
+            "flex h-6 items-center rounded-[3px] px-2 text-[10px] font-extrabold leading-none",
+            p.className
+          )}
+          style={{ backgroundColor: p.bg, color: p.fg }}
+        >
+          {p.label}
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -63,7 +87,7 @@ export function Footer() {
   };
 
   const contactRows = [
-    { label: "Phone", value: `+1 ${SITE.phones[0]}`, href: `tel:+1${SITE.phones[0].replace(/\D/g, "")}` },
+    { label: "Phone", value: SITE.phones[0], href: `tel:+${SITE.phones[0].replace(/\D/g, "")}` },
     { label: "Email", value: SITE.email, href: `mailto:${SITE.email}` },
     { label: "Address", value: SITE.footerAddress },
   ];

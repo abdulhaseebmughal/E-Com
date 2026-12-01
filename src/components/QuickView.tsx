@@ -8,7 +8,7 @@ import { useStore } from "../store/useStore";
 import { Modal } from "./Modal";
 import { SmartImage } from "./SmartImage";
 import { useGarmentVariants, VariantLayers } from "./GarmentVariants";
-import { NotifyModal } from "./ProductCard";
+import { NotifyModal, StockBadge } from "./ProductCard";
 
 export function QuickView() {
   const productId = useStore((s) => s.quickViewId);
@@ -44,10 +44,7 @@ export function QuickView() {
   const saved = wishlist.includes(product.id);
 
   const add = () => {
-    if (product.outOfStock) {
-      setNotifyOpen(true);
-      return;
-    }
+    if (product.outOfStock) return;
     if (!size) {
       toast("Please select a size.", "error");
       return;
@@ -209,10 +206,12 @@ export function QuickView() {
               <button
                 type="button"
                 onClick={add}
-                className="btn-primary flex-1"
+                disabled={product.outOfStock}
+                className="btn-primary flex-1 disabled:cursor-not-allowed disabled:border-line disabled:bg-line disabled:text-muted"
               >
-                {product.outOfStock ? "Notify me" : "Add to cart"}
+                Add to cart
               </button>
+              <StockBadge product={product} size="md" />
               <button
                 type="button"
                 onClick={() => toggleWishlist(product.id)}

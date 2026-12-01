@@ -7,6 +7,12 @@ export interface ProductColor {
   hex: string;
 }
 
+/**
+ * Stock Status. Set `stockStatus: "out_of_stock"` on any product below to show a red
+ * badge and disable Add to Cart; leave it out (or "in_stock") for a green badge.
+ */
+export type StockStatus = "in_stock" | "out_of_stock";
+
 export interface Product {
   id: string;
   slug: string;
@@ -25,6 +31,8 @@ export interface Product {
   rating?: number;
   reviewCount: number;
   stock?: { sold: number; available: number };
+  stockStatus: StockStatus;
+  /** Derived from stockStatus. */
   outOfStock?: boolean;
   images: { front: string; back: string };
   gallery: string[];
@@ -38,7 +46,9 @@ export interface Product {
   defaults?: { size?: string; color?: string };
 }
 
-type Seed = Omit<Product, "images" | "gallery" | "sku" | "reviewCount">;
+type Seed = Omit<Product, "images" | "gallery" | "sku" | "reviewCount" | "stockStatus" | "outOfStock"> & {
+  stockStatus?: StockStatus;
+};
 
 const APPAREL = ["XS", "S", "M", "L", "XL"];
 const ONE_SIZE = ["One Size"];
@@ -242,7 +252,7 @@ const core: Seed[] = [
     price: 200,
     badges: [],
     colors: [{ name: "Charcoal", hex: "#3b3b3b" }],
-    outOfStock: true,
+    stockStatus: "in_stock",
     description:
       "Built from moisture-wicking fabric and fitted with a no-slip waistband, these stretchy, figure-sculpting leggings keep you cool as your workout warms up.",
     sizes: APPAREL,
@@ -465,7 +475,7 @@ interface ExtraSeed {
   rating?: number;
   stock?: { sold: number; available: number };
   sizes?: string[];
-  outOfStock?: boolean;
+  stockStatus?: StockStatus;
   textile?: string;
   style?: string[];
 }
@@ -546,8 +556,11 @@ const skuFor = (id: string) =>
 
 const finalize = (seed: Seed): Product => {
   const images = imageForProduct(seed.id, seed.id);
+  const stockStatus: StockStatus = seed.stockStatus ?? "in_stock";
   return {
     ...seed,
+    stockStatus,
+    outOfStock: stockStatus === "out_of_stock",
     images,
     gallery: Array.from(new Set([images.front, images.back])),
     sku: skuFor(seed.id),

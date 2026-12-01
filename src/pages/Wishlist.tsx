@@ -1,7 +1,7 @@
 import { Heart, ShoppingBag, X } from "lucide-react";
 import { Link } from "react-router-dom";
 import { PageMeta } from "../components/PageMeta";
-import { PriceBlock } from "../components/ProductCard";
+import { PriceBlock, StockBadge } from "../components/ProductCard";
 import { PageHeader } from "../components/SectionTitle";
 import { SmartImage } from "../components/SmartImage";
 import { productById } from "../data/products";
@@ -20,10 +20,7 @@ export function Wishlist() {
   const moveToCart = (id: string) => {
     const product = productById(id);
     if (!product) return;
-    if (product.outOfStock) {
-      setQuickView(id);
-      return;
-    }
+    if (product.outOfStock) return;
     if (product.sizes.length > 1) {
       setQuickView(id);
       return;
@@ -95,14 +92,16 @@ export function Wishlist() {
                     <div className="mt-2">
                       <PriceBlock product={product} />
                     </div>
+                    <StockBadge product={product} size="sm" className="mt-2 self-start" />
                     <div className="mt-auto pt-4">
                       <button
                         type="button"
                         onClick={() => moveToCart(product.id)}
-                        className="flex h-10 w-full items-center justify-center gap-2 border border-ink text-[10px] font-semibold uppercase tracking-label transition-colors hover:bg-ink hover:text-white"
+                        disabled={product.outOfStock}
+                        className="flex h-10 w-full items-center justify-center gap-2 border border-ink text-[10px] font-semibold uppercase tracking-label transition-colors hover:bg-ink hover:text-white disabled:cursor-not-allowed disabled:border-line disabled:text-muted disabled:hover:bg-white disabled:hover:text-muted"
                       >
                         <ShoppingBag size={13} strokeWidth={1.5} />
-                        {product.outOfStock ? "Notify me" : "Move to cart"}
+                        Move to cart
                       </button>
                     </div>
                   </div>

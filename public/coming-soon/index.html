@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" type="image/svg+xml" href="/assets/ricky-1723893050.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <title>MODERNO Coming Soon</title>
+    <!--
+      Standalone Coming Soon page. It is not linked from anywhere in the website.
+      Open it directly at /coming-soon/
+      To change the opening date edit LAUNCH_AT in the script at the bottom.
+    -->
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+      }
+      body {
+        font-family: Manrope, Inter, system-ui, sans-serif;
+        color: #fff;
+        background: #1b1715;
+        -webkit-font-smoothing: antialiased;
+      }
+      .stage {
+        position: relative;
+        min-height: 100vh;
+        min-height: 100svh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        padding: 64px 20px;
+      }
+      /* The photo is the left half of a two panel image, so the element is twice the
+         viewport wide and only its left half is visible. */
+      .stage-photo {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 200%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 0% 12%;
+        transform: scale(1.02);
+        animation: settle 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+      .stage-shade {
+        position: absolute;
+        inset: 0;
+        background: rgba(20, 16, 14, 0.72);
+      }
+      .content {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        max-width: 1120px;
+        text-align: center;
+        opacity: 0;
+        transform: translateY(12px);
+        animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+      }
+      h1 {
+        margin: 0;
+        font-weight: 600;
+        font-size: clamp(40px, 7.4vw, 96px);
+        line-height: 1;
+        letter-spacing: -0.03em;
+        text-transform: uppercase;
+      }
+      .lead {
+        max-width: 700px;
+        margin: 44px auto 0;
+        font-size: clamp(15px, 1.4vw, 20px);
+        line-height: 1.85;
+        color: rgba(255, 255, 255, 0.82);
+      }
+      .timer {
+        display: flex;
+        justify-content: center;
+        gap: clamp(22px, 5vw, 72px);
+        margin-top: 46px;
+        list-style: none;
+        padding: 0;
+      }
+      .unit {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        min-width: 58px;
+      }
+      .value {
+        font-size: clamp(34px, 4vw, 52px);
+        font-weight: 500;
+        line-height: 1;
+        font-variant-numeric: tabular-nums;
+      }
+      .dot {
+        width: 4px;
+        height: 4px;
+        margin: 18px 0 20px;
+        background: #e5533d;
+      }
+      .label {
+        font-size: clamp(11px, 1vw, 15px);
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+      .notify {
+        margin-top: 52px;
+        display: flex;
+        justify-content: center;
+      }
+      .btn {
+        height: 72px;
+        min-width: 250px;
+        padding: 0 32px;
+        border: 0;
+        background: #0a0a0a;
+        color: #fff;
+        font: 700 16px/1 Manrope, Inter, system-ui, sans-serif;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1), color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .btn:hover {
+        background: #fff;
+        color: #0a0a0a;
+      }
+      .btn:focus-visible,
+      .field:focus-visible {
+        outline: 2px solid #fff;
+        outline-offset: 2px;
+      }
+      .form {
+        display: flex;
+        width: 100%;
+        max-width: 520px;
+      }
+      .field {
+        flex: 1;
+        min-width: 0;
+        height: 72px;
+        padding: 0 22px;
+        border: 0;
+        background: #fff;
+        color: #0a0a0a;
+        font: 500 16px Manrope, Inter, system-ui, sans-serif;
+      }
+      .form .btn {
+        min-width: 160px;
+      }
+      .thanks {
+        margin: 0;
+        font-size: 16px;
+        color: rgba(255, 255, 255, 0.86);
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @keyframes rise {
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      @keyframes settle {
+        to {
+          transform: scale(1);
+        }
+      }
+      @media (max-width: 560px) {
+        .stage-photo {
+          width: 100%;
+          object-position: 18% 20%;
+        }
+        .timer {
+          gap: 16px;
+          flex-wrap: wrap;
+        }
+        .btn,
+        .field {
+          height: 60px;
+        }
+        .form {
+          flex-direction: column;
+          gap: 8px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .content,
+        .stage-photo {
+          animation: none;
+          opacity: 1;
+          transform: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="stage">
+      <img class="stage-photo" src="/assets/ricky-2127760710.jpg" alt="" />
+      <div class="stage-shade" aria-hidden="true"></div>
+
+      <section class="content" aria-labelledby="title">
+        <h1 id="title">We will opening soon</h1>
+        <p class="lead">
+          Thank you for visiting our website. We are excited to announce that we will be opening soon.
+          Our team is working hard behind the scenes to bring you the latest fashion trends and styles.
+        </p>
+
+        <ul class="timer" aria-label="Time left until opening" aria-live="off">
+          <li class="unit"><span class="value" data-unit="weeks">0</span><span class="dot"></span><span class="label">Weeks</span></li>
+          <li class="unit"><span class="value" data-unit="days">0</span><span class="dot"></span><span class="label">Days</span></li>
+          <li class="unit"><span class="value" data-unit="hours">00</span><span class="dot"></span><span class="label">Hours</span></li>
+          <li class="unit"><span class="value" data-unit="minutes">00</span><span class="dot"></span><span class="label">Minutes</span></li>
+          <li class="unit"><span class="value" data-unit="seconds">00</span><span class="dot"></span><span class="label">Seconds</span></li>
+        </ul>
+
+        <div class="notify">
+          <button class="btn" id="notify-open" type="button">Notify me</button>
+          <form class="form" id="notify-form" hidden novalidate>
+            <label for="notify-email" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Your email</label>
+            <input class="field" id="notify-email" type="email" placeholder="Your email" autocomplete="email" required />
+            <button class="btn" type="submit">Notify me</button>
+          </form>
+          <p class="thanks" id="notify-thanks" role="status" hidden>Thank you. We will email you when we open.</p>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      // Opening date and time in Pakistan time (UTC+5). Change this to move the countdown.
+      var LAUNCH_AT = new Date("2027-01-01T00:00:00+05:00").getTime();
+
+      var els = {};
+      document.querySelectorAll("[data-unit]").forEach(function (el) {
+        els[el.getAttribute("data-unit")] = el;
+      });
+      var pad = function (n) {
+        return n < 10 ? "0" + n : String(n);
+      };
+      var last = {};
+      var set = function (unit, text) {
+        if (last[unit] !== text) {
+          els[unit].textContent = text;
+          last[unit] = text;
+        }
+      };
+
+      function tick() {
+        var left = Math.max(0, Math.floor((LAUNCH_AT - Date.now()) / 1000));
+        var weeks = Math.floor(left / 604800);
+        var days = Math.floor((left % 604800) / 86400);
+        var hours = Math.floor((left % 86400) / 3600);
+        var minutes = Math.floor((left % 3600) / 60);
+        var seconds = left % 60;
+        set("weeks", String(weeks));
+        set("days", String(days));
+        set("hours", pad(hours));
+        set("minutes", pad(minutes));
+        set("seconds", pad(seconds));
+        // Align each update to the start of the next real second, like a clock.
+        if (left > 0) setTimeout(tick, 1000 - (Date.now() % 1000) + 5);
+      }
+      tick();
+
+      var openBtn = document.getElementById("notify-open");
+      var form = document.getElementById("notify-form");
+      var email = document.getElementById("notify-email");
+      var thanks = document.getElementById("notify-thanks");
+      openBtn.addEventListener("click", function () {
+        openBtn.hidden = true;
+        form.hidden = false;
+        email.focus();
+      });
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.value.trim())) {
+          email.setCustomValidity("Please enter a valid email address");
+          email.reportValidity();
+          return;
+        }
+        email.setCustomValidity("");
+        form.hidden = true;
+        thanks.hidden = false;
+      });
+      email.addEventListener("input", function () {
+        email.setCustomValidity("");
+      });
+    </script>
+  </body>
+</html>

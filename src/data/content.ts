@@ -337,21 +337,21 @@ export const FAQS = [
 export const CAREERS = [
   {
     title: "Senior Pattern Cutter",
-    location: "New York, NY",
+    location: "Karachi",
     type: "Full-time",
     description:
       "Work alongside our head cutter to develop patterns for the women's and men's collections. Five or more years of luxury tailoring experience required.",
   },
   {
     title: "E-Commerce Stylist",
-    location: "New York, NY · Hybrid",
+    location: "Lahore · Hybrid",
     type: "Full-time",
     description:
       "Shape the visual language of moderno.com — from PDP styling to seasonal edits. A strong editorial eye and commercial instinct are essential.",
   },
   {
     title: "Client Advisor",
-    location: "New York, NY",
+    location: "Islamabad",
     type: "Full-time",
     description:
       "Deliver a personal, informed experience for our private clients in the flagship salon. Experience in luxury retail and a genuine love of fashion required.",

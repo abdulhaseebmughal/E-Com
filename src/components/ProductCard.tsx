@@ -33,14 +33,42 @@ export function PriceBlock({
   );
 }
 
+/**
+ * Stock Status badge. Green "In stock" keeps Add to Cart active; red "Out of stock"
+ * goes with a disabled Add to Cart. Driven by `product.stockStatus`.
+ */
+export function StockBadge({
+  product,
+  size = "lg",
+  className,
+}: {
+  product: Product;
+  size?: "sm" | "md" | "lg";
+  className?: string;
+}) {
+  const inStock = product.stockStatus !== "out_of_stock";
+  return (
+    <span
+      role="status"
+      aria-label={`Stock status ${inStock ? "in stock" : "out of stock"}`}
+      className={cn(
+        "inline-flex shrink-0 select-none items-center justify-center gap-2 font-semibold uppercase leading-none text-white",
+        inStock ? "bg-[#1e7e45]" : "bg-[#c0392b]",
+        size === "lg" && "h-12 px-6 text-[11px] tracking-label",
+        size === "md" && "h-11 px-4 text-[10px] tracking-label",
+        size === "sm" && "h-5 px-2 text-[9px] tracking-[0.04em]",
+        className
+      )}
+    >
+      <span className={cn("rounded-full bg-white", size === "sm" ? "h-1 w-1" : "h-1.5 w-1.5")} aria-hidden="true" />
+      {inStock ? "In stock" : "Out of stock"}
+    </span>
+  );
+}
+
 export function BadgeRow({ product }: { product: Product }) {
   return (
     <div className="pointer-events-none absolute right-2 top-2 z-10 flex max-w-[calc(100%-16px)] flex-wrap justify-end gap-1">
-      {product.outOfStock && (
-        <span className="border border-line bg-white/90 px-1.5 py-1 text-[9px] font-semibold uppercase leading-none tracking-label text-muted">
-          Out of stock
-        </span>
-      )}
       {product.badges.map((badge) => {
         const isSale = badge.startsWith("-");
         return (
@@ -150,10 +178,7 @@ export function ProductCard({ product }: { product: Product }) {
   const handleAdd = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    if (product.outOfStock) {
-      setNotifyOpen(true);
-      return;
-    }
+    if (product.outOfStock) return;
     if (needsSizeChoice) {
       setQuickView(product.id);
       return;
@@ -236,13 +261,12 @@ export function ProductCard({ product }: { product: Product }) {
             <button
               type="button"
               onClick={handleAdd}
-              aria-label={product.outOfStock ? "Notify me" : "Add to cart"}
-              className={actionClass}
+              disabled={product.outOfStock}
+              aria-label="Add to cart"
+              className={cn(actionClass, "disabled:cursor-not-allowed disabled:text-muted disabled:hover:bg-white disabled:hover:text-muted")}
             >
               <ShoppingBag size={13} strokeWidth={1.5} className="shrink-0" />
-              <span className="card-action-label truncate">
-                {product.outOfStock ? "Notify me" : "Add to cart"}
-              </span>
+              <span className="card-action-label truncate">Add to cart</span>
             </button>
           )}
         </div>
@@ -280,6 +304,7 @@ export function ProductCard({ product }: { product: Product }) {
         <p className="clamp-3 mt-2 text-[11px] leading-[1.6] text-muted">{product.description}</p>
         <div className="mt-auto pt-3">
           <PriceBlock product={product} showDiscount={false} className="text-[12px]" />
+          <StockBadge product={product} size="sm" className="mt-2" />
           <StockBar product={product} />
         </div>
       </Link>
