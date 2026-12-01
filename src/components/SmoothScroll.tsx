@@ -5,6 +5,13 @@ import { useLocation } from "react-router-dom";
 
 let instance: Lenis | null = null;
 
+/** Freezes page scrolling while a full screen popup is open. */
+export const pauseSmoothScroll = (pause: boolean) => {
+  if (!instance) return;
+  if (pause) instance.stop();
+  else instance.start();
+};
+
 /** Smooth inertial page scrolling. Reduced motion users keep native scrolling. */
 export function SmoothScroll() {
   const { pathname } = useLocation();

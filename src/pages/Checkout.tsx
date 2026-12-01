@@ -158,7 +158,7 @@ export function Checkout() {
       return;
     }
     setSubmitting(true);
-    const orderId = `MOD-${Math.floor(100000 + Math.random() * 900000)}`;
+    const orderId = `OSH${Math.floor(100000 + Math.random() * 900000)}`;
     addOrder({
       id: orderId,
       date: new Date().toISOString(),
@@ -205,7 +205,7 @@ export function Checkout() {
 
   return (
     <>
-      <PageMeta title="Checkout" description="Complete your MODERNO order." />
+      <PageMeta title="Checkout" description="Complete your OSHALLO order." />
       <PageHeader
         title="Checkout"
         breadcrumb={[{ label: "Home", to: "/" }, { label: "Cart", to: "/cart" }, { label: "Checkout" }]}
@@ -248,7 +248,7 @@ export function Checkout() {
                 <Field id="firstName" label="First name *" value={fields.firstName} onChange={set("firstName")} error={errors.firstName} autoComplete="given-name" />
                 <Field id="lastName" label="Last name *" value={fields.lastName} onChange={set("lastName")} error={errors.lastName} autoComplete="family-name" />
                 <Field id="address" label="Street address *" value={fields.address} onChange={set("address")} error={errors.address} autoComplete="address-line1" className="sm:col-span-2" />
-                <Field id="apartment" label="Apartment, suite (optional)" value={fields.apartment} onChange={set("apartment")} autoComplete="address-line2" className="sm:col-span-2" />
+                <Field id="apartment" label="Apartment suite (optional)" value={fields.apartment} onChange={set("apartment")} autoComplete="address-line2" className="sm:col-span-2" />
                 <Field id="city" label="City *" value={fields.city} onChange={set("city")} error={errors.city} autoComplete="address-level2" />
                 <Field id="region" label="State / Region" value={fields.region} onChange={set("region")} autoComplete="address-level1" />
                 <Field id="zip" label="Postal code *" value={fields.zip} onChange={set("zip")} error={errors.zip} autoComplete="postal-code" />
@@ -282,13 +282,13 @@ export function Checkout() {
                   {
                     key: "standard" as const,
                     title: "Standard delivery",
-                    time: "3–5 business days",
+                    time: "3 to 5 business days",
                     price: baseShipping === 0 ? "Free" : formatPrice(baseShipping),
                   },
                   {
                     key: "express" as const,
                     title: "Express delivery",
-                    time: "1–2 business days",
+                    time: "1 to 2 business days",
                     price: "$30.00",
                   },
                 ].map((option) => (
@@ -386,7 +386,7 @@ export function Checkout() {
                     className="sm:col-span-2"
                   />
                   <p className="text-[10px] leading-relaxed text-muted sm:col-span-2">
-                    This is a demo checkout — no payment is processed and no card details are stored.
+                    This is a demo checkout no payment is processed and no card details are stored.
                   </p>
                 </div>
               ) : (
@@ -394,7 +394,7 @@ export function Checkout() {
                   <p className="text-[12px] leading-relaxed text-muted">
                     {payment === "paypal"
                       ? "You will be redirected to PayPal to complete payment after placing your order."
-                      : "Confirm your order with Apple Pay after reviewing the summary. Demo only — no charge is made."}
+                      : "Confirm your order with Apple Pay after reviewing the summary. Demo only no charge is made."}
                   </p>
                 </div>
               )}
@@ -412,7 +412,7 @@ export function Checkout() {
                 value={fields.notes}
                 onChange={(e) => set("notes")(e.target.value)}
                 rows={3}
-                placeholder="Delivery instructions, gift message, or anything we should know."
+                placeholder="Delivery instructions gift message or anything we should know."
                 className="mt-4 w-full resize-y border border-line bg-white px-4 py-3 text-[13px] outline-none focus:border-ink"
               />
             </section>
@@ -460,7 +460,7 @@ export function Checkout() {
               </div>
               {discount > 0 && (
                 <div className="flex justify-between text-coral">
-                  <dt>Discount (MODERNO10)</dt>
+                  <dt>Discount (OSHALLO10)</dt>
                   <dd>−{formatPrice(discount)}</dd>
                 </div>
               )}
@@ -470,7 +470,7 @@ export function Checkout() {
               </div>
             </dl>
             <button type="submit" disabled={submitting} className="btn-primary mt-6 w-full">
-              {submitting ? "Placing order…" : `Place order — ${formatPrice(total)}`}
+              {submitting ? "Placing order…" : `Place order ${formatPrice(total)}`}
             </button>
             <p className="mt-3 flex items-center justify-center gap-1.5 text-[10px] uppercase tracking-wide2 text-muted">
               <Lock size={11} strokeWidth={1.5} /> Secure checkout

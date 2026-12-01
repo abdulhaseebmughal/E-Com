@@ -26,7 +26,7 @@ export function PriceBlock({
       )}
       {showDiscount && product.discountPct && (
         <span className="text-[10px] font-semibold uppercase tracking-label text-coral">
-          -{product.discountPct}%
+          {product.discountPct}% off
         </span>
       )}
     </div>
@@ -66,24 +66,53 @@ export function StockBadge({
   );
 }
 
-export function BadgeRow({ product }: { product: Product }) {
+export const isOnSale = (p: Product) => p.oldPrice !== undefined || p.discountPct !== undefined;
+
+/** Sold and Sale stamps shown on product images: solid red or green with a fine inset white frame. */
+export function StatusStamp({ kind, size = "sm" }: { kind: "sold" | "sale"; size?: "sm" | "md" }) {
   return (
-    <div className="pointer-events-none absolute right-2 top-2 z-10 flex max-w-[calc(100%-16px)] flex-wrap justify-end gap-1">
-      {product.badges.map((badge) => {
-        const isSale = badge.startsWith("-");
-        return (
+    <span
+      className={cn(
+        "inline-flex items-center justify-center rounded-[3px] font-extrabold uppercase leading-none text-white",
+        kind === "sold" ? "bg-[#d42a2a]" : "bg-[#159a4a]",
+        size === "md" ? "h-8 min-w-[64px] px-3.5 text-[13px] tracking-[0.06em]" : "h-6 min-w-[48px] px-2.5 text-[10px] tracking-[0.06em]"
+      )}
+      style={{ outline: "1px solid rgba(255,255,255,0.9)", outlineOffset: size === "md" ? "-4px" : "-3px" }}
+    >
+      {kind === "sold" ? "Sold" : "Sale"}
+    </span>
+  );
+}
+
+export function StatusStamps({ product, size = "sm", className }: { product: Product; size?: "sm" | "md"; className?: string }) {
+  const sold = product.outOfStock;
+  const sale = isOnSale(product);
+  if (!sold && !sale) return null;
+  return (
+    <div className={cn("pointer-events-none absolute left-2 top-2 z-10 flex gap-1.5", className)}>
+      {sold && <StatusStamp kind="sold" size={size} />}
+      {sale && <StatusStamp kind="sale" size={size} />}
+    </div>
+  );
+}
+
+export function BadgeRow({ product }: { product: Product }) {
+  // Percentage badges are replaced by the Sale stamp.
+  const badges = product.badges.filter((b) => !b.startsWith("-"));
+  return (
+    <>
+      <StatusStamps product={product} />
+      <div className="pointer-events-none absolute right-2 top-2 z-10 flex max-w-[calc(100%-16px)] flex-wrap justify-end gap-1">
+        {badges.map((badge) => (
           <span
             key={badge}
-            className={cn(
-              "border bg-white/90 px-1.5 py-1 text-[9px] font-semibold uppercase leading-none tracking-label",
-              isSale ? "border-coral text-coral" : "border-ink text-ink"
-            )}
+            className="border border-ink bg-white/90 px-1.5 py-1 text-[9px] font-semibold uppercase leading-none tracking-label text-ink"
           >
             {badge}
           </span>
-        );
-      })}
-    </div>
+        ))}
+      </div>
+    </>
   );
 }
 
@@ -95,7 +124,7 @@ export function StockBar({ product }: { product: Product }) {
     <div className="mt-3">
       <div className="h-[3px] w-full bg-line" role="presentation">
         <div
-          className="h-full bg-coral"
+          className="h-full bg-ink"
           style={{ width: `${Math.min(100, Math.max(0, (sold / total) * 100))}%` }}
         />
       </div>
@@ -128,7 +157,7 @@ export function NotifyModal({
     setError("");
     setEmail("");
     onClose();
-    toast(`We'll email you when ${product.name} is back in stock.`);
+    toast(`We will email you when ${product.name} is back in stock.`);
   };
 
   return (
@@ -168,6 +197,17 @@ export function ProductCard({ product }: { product: Product }) {
   const wishlist = useStore((s) => s.wishlist);
   const toggleWishlist = useStore((s) => s.toggleWishlist);
   const setQuickView = useStore((s) => s.setQuickView);
+  const setComingSoonOpen = useStore((s) => s.setComingSoonOpen);
+
+  /** Clicking any link on an out of stock product opens the Coming Soon popup. */
+  const onCardClick = (e: React.MouseEvent) => {
+    if (!product.outOfStock) return;
+    if ((e.target as HTMLElement).closest("a")) {
+      e.preventDefault();
+      e.stopPropagation();
+      setComingSoonOpen(true);
+    }
+  };
   const addToCart = useStore((s) => s.addToCart);
   const setCartOpen = useStore((s) => s.setCartOpen);
   const [notifyOpen, setNotifyOpen] = useState(false);
@@ -191,7 +231,7 @@ export function ProductCard({ product }: { product: Product }) {
     "flex h-9 min-w-0 flex-1 items-center justify-center gap-1.5 bg-white px-2 text-[11px] font-semibold uppercase tracking-[0.02em] text-ink transition-colors duration-200 hover:bg-ink hover:text-white";
 
   return (
-    <article className="group relative flex h-full flex-col bg-white">
+    <article className="group relative flex h-full flex-col bg-white" onClickCapture={onCardClick}>
       <span
         aria-hidden="true"
         className="pointer-events-none absolute inset-y-0 -left-px right-0 z-20 border border-transparent transition-colors duration-300 group-hover:border-ink"

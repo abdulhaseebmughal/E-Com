@@ -20,7 +20,7 @@ import { cn } from "../lib/utils";
 const SLIDES = [
   {
     headline: "New Suits for Men",
-    body: "Elevate your wardrobe with the new mens suits collection, featuring timeless designs with a modern twist. Crafted from premium fabrics, this collection offers a range of colors and fits to suit any occasion. Make a statement with sleek and sophisticated style.",
+    body: "Elevate your wardrobe with the new mens suits collection featuring timeless designs with a modern twist. Crafted from premium fabrics this collection offers a range of colors and fits to suit any occasion. Make a statement with sleek and sophisticated style.",
     cta: "Shop now",
     to: "/shop?category=men",
     image: ASSETS.hero,
@@ -29,7 +29,7 @@ const SLIDES = [
   },
   {
     headline: "Summer Collection",
-    body: "Introducing the new fashion summer collection, featuring bold and bright colors, playful prints, and comfortable yet stylish pieces perfect for any occasion. From oversized blazer dresses to monochromatic denim pieces, this collection has something for everyone.",
+    body: "Introducing the new fashion summer collection featuring bold and bright colors playful prints and comfortable yet stylish pieces perfect for any occasion. From oversized blazer dresses to monochromatic denim pieces this collection has something for everyone.",
     cta: "Shop now",
     to: "/shop?category=women",
     image: ASSETS.heroSpring,
@@ -38,7 +38,7 @@ const SLIDES = [
   },
   {
     headline: "Spring Essentials",
-    body: "Discover light knits, open textures and soft neutral tones made for longer days. Effortless dresses and relaxed layers designed to move with you, from sunny afternoons to warm evenings out.",
+    body: "Discover light knits open textures and soft neutral tones made for longer days. Effortless dresses and relaxed layers designed to move with you from sunny afternoons to warm evenings out.",
     cta: "Shop now",
     to: "/shop?sort=newest",
     image: ASSETS.heroEvening,
@@ -258,7 +258,7 @@ function BrandStatement() {
       </div>
       <Reveal className="relative z-10">
         <p className="mx-auto max-w-[980px] text-center text-[24px] font-normal leading-[1.55] tracking-[-0.02em] sm:text-[32px] sm:leading-[1.65] lg:text-[42px] lg:leading-[1.88]">
-          We believe that every human deserves to feel beautiful and confident, and we are
+          We believe that every human deserves to feel beautiful and confident and we are
           committed to providing you with the best quality and styles that will make you look and
           feel your best.
         </p>
@@ -306,7 +306,7 @@ export function Home() {
     <>
       <PageMeta
         title="Luxury Fashion Store"
-        description="MODERNO — a considered edit of luxury fashion for women, men, kids and accessories. Free delivery over $500."
+        description="OSHALLO a considered edit of luxury fashion for women men kids and accessories. Free delivery over $500."
       />
       <HeroSlider />
       <Marquee />
@@ -341,7 +341,7 @@ export function Home() {
       </section>
 
       <div key={tab} className="animate-fadeIn">
-        <ProductCarousel products={BIG_SALES[tab]} label={`Big sales — ${tab}`} />
+        <ProductCarousel products={BIG_SALES[tab]} label={`Big sales ${tab}`} />
       </div>
 
       <section className="mt-12 md:mt-14" aria-label="Collections">

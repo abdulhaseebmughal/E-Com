@@ -14,7 +14,7 @@ const SLIDER_ORDER = [1, 2, 3, 0].map((i) => SLIDER_IMAGES[i]);
 export function Blog() {
   return (
     <>
-      <PageMeta title="Blog" description="Fashion news and stories from MODERNO." />
+      <PageMeta title="Blog" description="Fashion news and stories from OSHALLO." />
 
       <div className="border-b border-line">
         <div className="flex h-11 items-center justify-center bg-white px-5">

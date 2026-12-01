@@ -13,7 +13,7 @@ export function OrderSuccess() {
 
   return (
     <>
-      <PageMeta title="Order Confirmed" description="Thank you for your MODERNO order." />
+      <PageMeta title="Order Confirmed" description="Thank you for your OSHALLO order." />
       <PageHeader
         title="Thank you"
         breadcrumb={[{ label: "Home", to: "/" }, { label: "Order confirmed" }]}
@@ -27,19 +27,19 @@ export function OrderSuccess() {
             Your order is confirmed.
           </h2>
           <p className="mx-auto mt-3 max-w-[460px] text-[12px] leading-relaxed text-muted">
-            Thank you for shopping with MODERNO. A confirmation has been sent to your email and our
+            Thank you for shopping with OSHALLO. A confirmation has been sent to your email and our
             atelier will prepare your pieces with care.
           </p>
 
           <dl className="mx-auto mt-9 grid max-w-[460px] grid-cols-2 gap-px border border-line bg-line text-left">
             <div className="bg-white px-5 py-4">
               <dt className="text-[9px] font-semibold uppercase tracking-wide2 text-muted">Order number</dt>
-              <dd className="mt-1 text-[13px] font-medium">{order?.id ?? requested ?? "MOD-000000"}</dd>
+              <dd className="mt-1 text-[13px] font-medium">{order?.id ?? requested ?? "OSH000000"}</dd>
             </div>
             <div className="bg-white px-5 py-4">
               <dt className="text-[9px] font-semibold uppercase tracking-wide2 text-muted">Total</dt>
               <dd className="mt-1 text-[13px] font-medium">
-                {order ? formatPrice(order.total) : "—"}
+                {order ? formatPrice(order.total) : " "}
               </dd>
             </div>
           </dl>

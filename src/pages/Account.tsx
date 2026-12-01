@@ -43,7 +43,7 @@ export function Account() {
     const user = { name: displayName, email: email.trim() };
     if (mode === "register") register(user);
     else login(user);
-    toast(`Welcome${mode === "register" ? "" : " back"}, ${displayName}.`);
+    toast(`Welcome${mode === "register" ? "" : " back"} ${displayName}.`);
     setName("");
     setEmail("");
     setPassword("");
@@ -51,7 +51,7 @@ export function Account() {
 
   return (
     <>
-      <PageMeta title="Account" description="Sign in to your MODERNO account." />
+      <PageMeta title="Account" description="Sign in to your OSHALLO account." />
       <PageHeader
         title="Account"
         breadcrumb={[{ label: "Home", to: "/" }, { label: "Account" }]}
@@ -134,7 +134,7 @@ export function Account() {
                 {mode === "login" ? "Sign in" : "Create account"}
               </button>
               <p className="text-center text-[10px] leading-relaxed text-muted">
-                Demo account — any valid email and a 6+ character password will work. Details are
+                Demo account any valid email and a 6+ character password will work. Details are
                 stored only in this browser.
               </p>
             </form>
@@ -192,7 +192,7 @@ export function Account() {
                     <div className="mt-5 border border-line px-6 py-16 text-center">
                       <p className="text-[13px] font-medium">No orders yet.</p>
                       <p className="mt-2 text-[12px] text-muted">
-                        When you place an order, its details will appear here.
+                        When you place an order its details will appear here.
                       </p>
                       <Link to="/shop" className="btn-secondary mt-6">
                         Start shopping

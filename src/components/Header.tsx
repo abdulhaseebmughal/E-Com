@@ -200,7 +200,7 @@ export function Header() {
                           imgClassName="transition-transform duration-700 group-hover/promo:scale-105"
                         />
                         <span className="absolute inset-x-0 bottom-0 bg-black/45 px-4 py-3 text-center text-[11px] font-semibold uppercase tracking-wide2 text-white">
-                          The Collections Edit — Shop Now
+                          The Collections Edit Shop Now
                         </span>
                       </Link>
                     </div>

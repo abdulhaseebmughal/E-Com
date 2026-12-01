@@ -19,11 +19,11 @@ export function PageMeta({
   description?: string;
 }) {
   useEffect(() => {
-    const full = `${title} — ${SITE.brandName}`;
+    const full = `${title} | ${SITE.brandName}`;
     document.title = full;
     const desc =
       description ??
-      "MODERNO is an editorial luxury fashion store for women, men, kids and accessories.";
+      "OSHALLO is an editorial luxury fashion store for women, men, kids and accessories.";
     setMeta("description", desc);
     setMeta("og:title", full, "property");
     setMeta("og:description", desc, "property");

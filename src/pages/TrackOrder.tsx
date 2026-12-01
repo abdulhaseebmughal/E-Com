@@ -16,7 +16,7 @@ export function TrackOrder() {
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     const next: typeof errors = {};
-    if (orderNo.trim().length < 4) next.orderNo = "Enter your order number (e.g. MOD-123456).";
+    if (orderNo.trim().length < 4) next.orderNo = "Enter your order number for example OSH123456.";
     if (!isEmail(email)) next.email = "Enter the email used for the order.";
     setErrors(next);
     if (Object.keys(next).length > 0) return;
@@ -27,12 +27,12 @@ export function TrackOrder() {
     { label: "Order confirmed", detail: "We have received your order.", Icon: Check, done: true },
     { label: "Preparing your order", detail: "Our atelier is packing your pieces.", Icon: Package, done: true },
     { label: "In transit", detail: "Your parcel is with our courier.", Icon: Truck, done: false },
-    { label: "Delivered", detail: "Estimated arrival: 3–5 business days.", Icon: Check, done: false },
+    { label: "Delivered", detail: "Estimated arrival: 3 to 5 business days.", Icon: Check, done: false },
   ];
 
   return (
     <>
-      <PageMeta title="Track Order" description="Follow the progress of your MODERNO order." />
+      <PageMeta title="Track Order" description="Follow the progress of your OSHALLO order." />
       <PageHeader
         title="Track order"
         breadcrumb={[{ label: "Home", to: "/" }, { label: "Track order" }]}
@@ -53,7 +53,7 @@ export function TrackOrder() {
               id="order-number"
               value={orderNo}
               onChange={(e) => setOrderNo(e.target.value)}
-              placeholder="MOD-123456"
+              placeholder="OSH123456"
               aria-invalid={Boolean(errors.orderNo)}
               className={cn("field h-11", errors.orderNo && "border-coral")}
             />
@@ -79,7 +79,7 @@ export function TrackOrder() {
           </button>
         </form>
         <p className="mt-3 text-[10px] uppercase tracking-wide2 text-muted">
-          Demo store — tracking works with any order number and valid email.
+          Demo store tracking works with any order number and valid email.
         </p>
 
         {result && (

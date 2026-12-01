@@ -9,7 +9,7 @@ import { BRAND_DIRECTORY, BRANDS_CONTENT } from "../data/content";
 export function Brands() {
   return (
     <>
-      <PageMeta title="Brands" description="Shop MODERNO by designer — from Prada and Valentino to Frame and Zella." />
+      <PageMeta title="Brands" description="Shop OSHALLO by designer from Prada and Valentino to Frame and Zella." />
 
       <div className="border-b border-line">
         <div className="flex h-12 items-center justify-center px-5">

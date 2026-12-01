@@ -222,7 +222,7 @@ export function ShopFilters({
         <p className="mt-4 text-[12px] uppercase tracking-[0.02em] text-ink/70">
           Price:{" "}
           <span className="font-bold text-ink">
-            {formatPrice(draft[0]).replace(".00", "")} — {formatPrice(draft[1]).replace(".00", "")}
+            {formatPrice(draft[0]).replace(".00", "")} to {formatPrice(draft[1]).replace(".00", "")}
           </span>
         </p>
         <button

@@ -9,7 +9,7 @@ const toCm = (inches: number) => Math.round(inches * 2.54);
 export function SizeGuideModal({ open, onClose }: { open: boolean; onClose: () => void }) {
   const [unit, setUnit] = useState<"in" | "cm">("in");
   const range = ([a, b]: number[]) =>
-    unit === "in" ? `${a}–${b}` : `${toCm(a)}–${toCm(b)}`;
+    unit === "in" ? `${a} to ${b}` : `${toCm(a)} to ${toCm(b)}`;
 
   return (
     <Modal open={open} onClose={onClose} title="Size guide" widthClass="max-w-2xl">
@@ -62,11 +62,11 @@ export function SizeGuideModal({ open, onClose }: { open: boolean; onClose: () =
         <div className="mt-6 grid gap-4 text-[12px] leading-relaxed text-muted sm:grid-cols-3">
           <p>
             <span className="block font-semibold uppercase tracking-label text-ink">Bust</span>
-            Measure around the fullest part of your chest, keeping the tape level.
+            Measure around the fullest part of your chest keeping the tape level.
           </p>
           <p>
             <span className="block font-semibold uppercase tracking-label text-ink">Waist</span>
-            Measure around your natural waistline, the narrowest part of your torso.
+            Measure around your natural waistline the narrowest part of your torso.
           </p>
           <p>
             <span className="block font-semibold uppercase tracking-label text-ink">Hip</span>

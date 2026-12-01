@@ -32,38 +32,36 @@ export const SOCIALS = {
   whatsapp: { Icon: WhatsAppIcon, label: "WhatsApp", href: SITE.socials.whatsapp },
 };
 
-/**
- * Accepted Pakistani payment services and banks. Shown as brand coloured wordmark tiles;
- * to use official logo files instead, add an `image` to an entry and render it here.
- */
-const PAKISTANI_PAYMENTS: { name: string; label: string; bg: string; fg: string; className?: string }[] = [
-  { name: "Easypaisa", label: "easypaisa", bg: "#3fae49", fg: "#ffffff", className: "lowercase" },
-  { name: "JazzCash", label: "JazzCash", bg: "#ffcb05", fg: "#c8102e" },
-  { name: "Meezan Bank", label: "Meezan Bank", bg: "#6f2c91", fg: "#ffffff" },
-  { name: "Bank Al Habib", label: "Bank Al Habib", bg: "#00693e", fg: "#ffffff" },
-  { name: "HBL", label: "HBL", bg: "#00856f", fg: "#ffffff", className: "tracking-[0.08em]" },
-  { name: "UBL", label: "UBL", bg: "#0067b1", fg: "#ffffff", className: "tracking-[0.08em]" },
-  { name: "Bank Alfalah", label: "Bank Alfalah", bg: "#e31b23", fg: "#ffffff" },
-  { name: "MCB", label: "MCB", bg: "#00843d", fg: "#ffffff", className: "tracking-[0.08em]" },
+const LOGO_DIR = "/logos%20footer";
+
+/** Accepted Pakistani payment services and banks, from public/logos footer. */
+const PAKISTANI_PAYMENTS: { name: string; file: string }[] = [
+  { name: "Easypaisa", file: "Easypaisa-logo-600x600.png" },
+  { name: "JazzCash", file: "new-Jazzcash-logo.png" },
+  { name: "Meezan Bank", file: "meezan-bank-logo.png" },
+  { name: "Bank Al Habib", file: "bank-al-habib-logo.png" },
+  { name: "Bank Alfalah", file: "bank-alfalah-logo.png" },
+  { name: "MCB", file: "mcb-logo.png" },
 ];
 
 export function PaymentBadges() {
   return (
-    <ul
-      aria-label={`Accepted payments ${PAKISTANI_PAYMENTS.map((p) => p.name).join(" ")}`}
-      className="flex max-w-[360px] flex-wrap gap-1.5"
-    >
+    <ul aria-label="Accepted payments" className="flex max-w-[360px] flex-wrap gap-1.5">
       {PAKISTANI_PAYMENTS.map((p) => (
         <li
           key={p.name}
           title={p.name}
-          className={cn(
-            "flex h-6 items-center rounded-[3px] px-2 text-[10px] font-extrabold leading-none",
-            p.className
-          )}
-          style={{ backgroundColor: p.bg, color: p.fg }}
+          className="flex h-8 w-12 items-center justify-center overflow-hidden rounded-[3px] bg-white p-1"
         >
-          {p.label}
+          <img
+            src={`${LOGO_DIR}/${p.file}`}
+            alt={p.name}
+            width={40}
+            height={24}
+            loading="lazy"
+            decoding="async"
+            className="h-full w-full object-contain"
+          />
         </li>
       ))}
     </ul>
@@ -99,7 +97,7 @@ export function Footer() {
           <div className="sm:col-span-2 lg:col-span-1">
             <h2 className="max-w-[360px] text-[14px] font-semibold uppercase leading-[1.4] md:text-[15px]">
               Sign up to get 10% off your first order and stay up to date on the latest product
-              releases, special offers and news
+              releases special offers and news
             </h2>
             <form onSubmit={subscribe} className="mt-6 max-w-[360px]" noValidate>
               <label htmlFor="newsletter-email" className="sr-only">
@@ -146,7 +144,7 @@ export function Footer() {
 
           <div>
             <p className="max-w-[380px] text-[14px] leading-[1.8] text-white/50">
-              If you have any questions regarding your order, products or our service, please
+              If you have any questions regarding your order products or our service please
               contact our customer service.
             </p>
             <ul className="mt-6 space-y-4 text-[13px] font-semibold uppercase tracking-[0.02em]">

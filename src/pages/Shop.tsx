@@ -2,6 +2,7 @@ import { ChevronDown, Loader2, SlidersHorizontal, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { ContentArea } from "../components/ContentArea";
+import { StockStatusMenu } from "../components/ComingSoon";
 import { Drawer } from "../components/Drawer";
 import { PageMeta } from "../components/PageMeta";
 import { ProductCard } from "../components/ProductCard";
@@ -47,29 +48,29 @@ const PARAM_FOR: Record<FilterListKey, string> = {
 
 const HERO_COPY: Record<Category | "all", { eyebrow: string; title: string; text: string }> = {
   all: {
-    eyebrow: "New season — the full edit",
+    eyebrow: "New season the full edit",
     title: "The Collections",
-    text: "Womenswear, menswear, kidswear and accessories from the world's most considered labels.",
+    text: "Womenswear menswear kidswear and accessories from the worlds most considered labels.",
   },
   women: {
     eyebrow: "Shop women",
-    title: "Women's Edit",
-    text: "Evening gowns, relaxed denim and soft knits for every moment of the season.",
+    title: "Womens Edit",
+    text: "Evening gowns relaxed denim and soft knits for every moment of the season.",
   },
   men: {
     eyebrow: "Shop men",
-    title: "Men's Edit",
-    text: "Modern tailoring, crisp shirting and outerwear made to last.",
+    title: "Mens Edit",
+    text: "Modern tailoring crisp shirting and outerwear made to last.",
   },
   kids: {
     eyebrow: "Shop kids",
-    title: "Kids' Edit",
-    text: "Considered pieces for smaller wardrobes — easy to wear and made to move.",
+    title: "Kids Edit",
+    text: "Considered pieces for smaller wardrobes easy to wear and made to move.",
   },
   accessories: {
     eyebrow: "Shop accessories",
     title: "Accessories",
-    text: "Bags, shoes, sunglasses and jewelry — the finishing note to every look.",
+    text: "Bags shoes sunglasses and jewelry the finishing note to every look.",
   },
 };
 
@@ -256,14 +257,14 @@ export function Shop({ layout = "sidebar" }: { layout?: "sidebar" | "categories"
       ? [
           {
             key: "price",
-            label: `${formatPrice(values.minPrice).replace(".00", "")} – ${formatPrice(values.maxPrice).replace(".00", "")}`,
+            label: `${formatPrice(values.minPrice).replace(".00", "")} to ${formatPrice(values.maxPrice).replace(".00", "")}`,
             remove: () => update({ min: null, max: null }),
           },
         ]
       : []),
     ...(saleOnly ? [{ key: "sale", label: "On sale", remove: () => update({ sale: null }) }] : []),
     ...(inStockOnly ? [{ key: "stock", label: "In stock", remove: () => update({ stock: null }) }] : []),
-    ...(query ? [{ key: "q", label: `“${query}”`, remove: () => update({ q: null }) }] : []),
+    ...(query ? [{ key: "q", label: `${query}`, remove: () => update({ q: null }) }] : []),
   ];
 
   const shown = Math.min(visible, filtered.length);
@@ -278,7 +279,7 @@ export function Shop({ layout = "sidebar" }: { layout?: "sidebar" | "categories"
     <>
       <PageMeta
         title={withSidebar ? "Shop" : "Shop by Category"}
-        description="Browse the full MODERNO edit — women, men, kids and accessories."
+        description="Browse the full OSHALLO edit women men kids and accessories."
       />
 
       <ShopHero category={heroCategory} />
@@ -286,7 +287,7 @@ export function Shop({ layout = "sidebar" }: { layout?: "sidebar" | "categories"
       <div className="border-b border-line">
         <div className="grid grid-cols-[minmax(0,1fr)] items-center gap-3 px-5 py-3 md:grid-cols-[1fr_auto_1fr] lg:px-[30px]">
           <p className="order-2 text-[10px] font-semibold uppercase tracking-wide2 text-muted md:order-none" aria-live="polite">
-            Showing {filtered.length === 0 ? 0 : `1–${shown}`} of {filtered.length} results
+            Showing {filtered.length === 0 ? 0 : `1 to ${shown}`} of {filtered.length} results
           </p>
           <div className="order-1 md:order-none">
             <Breadcrumb
@@ -297,7 +298,13 @@ export function Shop({ layout = "sidebar" }: { layout?: "sidebar" | "categories"
               }
             />
           </div>
-          <div className="order-3 flex min-w-0 items-center justify-between gap-3 md:order-none md:justify-end">
+          <div className="order-3 flex min-w-0 flex-wrap items-center justify-between gap-3 md:order-none md:justify-end">
+            <StockStatusMenu
+              size="sm"
+              align="right"
+              status={inStockOnly ? "in_stock" : undefined}
+              onInStock={() => update({ stock: "true" })}
+            />
             <div className="relative min-w-0">
               <label htmlFor="shop-sort" className="sr-only">
                 Sort products
@@ -441,7 +448,7 @@ export function Shop({ layout = "sidebar" }: { layout?: "sidebar" | "categories"
           {filtered.length > 0 && (
             <div className="flex flex-col items-center px-5 py-14">
               <p className="text-[11px] uppercase tracking-wide2 text-muted">
-                You've viewed {shown} of {filtered.length} products
+                You have viewed {shown} of {filtered.length} products
               </p>
               <div className="mt-3 h-[2px] w-[200px] bg-line" aria-hidden="true">
                 <div

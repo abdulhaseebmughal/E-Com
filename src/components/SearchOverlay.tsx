@@ -83,7 +83,7 @@ export function SearchOverlay() {
             id="site-search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search products, brands, categories"
+            placeholder="Search products brands categories"
             className="w-full bg-transparent text-[22px] font-light uppercase tracking-[0.04em] outline-none placeholder:text-muted md:text-[32px]"
             autoComplete="off"
           />
@@ -114,7 +114,7 @@ export function SearchOverlay() {
           </div>
         ) : results.length === 0 ? (
           <p className="mt-10 text-[13px] text-muted">
-            No results for “{query}”. Try another name, brand or category.
+            No results for {query}. Try another name brand or category.
           </p>
         ) : (
           <div className="mt-8">

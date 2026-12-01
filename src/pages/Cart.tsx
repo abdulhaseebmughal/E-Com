@@ -41,19 +41,19 @@ export function Cart() {
 
   const applyCoupon = (e: React.FormEvent) => {
     e.preventDefault();
-    if (couponInput.trim().toUpperCase() !== "MODERNO10") {
-      setCouponError("That code is not valid. Try MODERNO10.");
+    if (couponInput.trim().toUpperCase() !== "OSHALLO10") {
+      setCouponError("That code is not valid. Try OSHALLO10.");
       return;
     }
     setCouponError("");
-    setCoupon("MODERNO10");
+    setCoupon("OSHALLO10");
     setCouponInput("");
     try {
-      sessionStorage.setItem(COUPON_KEY, "MODERNO10");
+      sessionStorage.setItem(COUPON_KEY, "OSHALLO10");
     } catch {
       /* ignore */
     }
-    toast("Coupon applied — 10% off your order.");
+    toast("Coupon applied 10% off your order.");
   };
 
   const removeCoupon = () => {
@@ -67,7 +67,7 @@ export function Cart() {
 
   return (
     <>
-      <PageMeta title="Shopping Bag" description="Review the pieces in your MODERNO shopping bag." />
+      <PageMeta title="Shopping Bag" description="Review the pieces in your OSHALLO shopping bag." />
       <PageHeader title="Cart" breadcrumb={[{ label: "Home", to: "/" }, { label: "Cart" }]} />
 
       {lines.length === 0 ? (
@@ -75,7 +75,7 @@ export function Cart() {
           <div className="flex flex-col items-center border border-line px-6 py-24 text-center">
             <p className="text-[16px] font-medium">Your bag is empty.</p>
             <p className="mt-2 max-w-[320px] text-[12px] leading-relaxed text-muted">
-              Discover the season's edit and add the pieces worth keeping.
+              Discover the seasons edit and add the pieces worth keeping.
             </p>
             <Link to="/shop" className="btn-primary mt-7">
               Continue shopping
@@ -207,7 +207,7 @@ export function Cart() {
                       setCouponInput(e.target.value);
                       setCouponError("");
                     }}
-                    placeholder={coupon ? "MODERNO10 applied" : "Coupon code"}
+                    placeholder={coupon ? "OSHALLO10 applied" : "Coupon code"}
                     className="field h-11 flex-1"
                     aria-invalid={Boolean(couponError)}
                   />
@@ -232,7 +232,7 @@ export function Cart() {
                 </div>
                 {coupon && (
                   <div className="flex justify-between text-coral">
-                    <dt>Discount (MODERNO10)</dt>
+                    <dt>Discount (OSHALLO10)</dt>
                     <dd>−{formatPrice(discount)}</dd>
                   </div>
                 )}
@@ -251,7 +251,7 @@ export function Cart() {
                 </button>
               ) : (
                 <p className="mt-4 text-[10px] uppercase tracking-wide2 text-muted">
-                  First order? Use code MODERNO10 for 10% off.
+                  First order? Use code OSHALLO10 for 10% off.
                 </p>
               )}
               <Link to="/checkout" className="btn-primary mt-6 w-full">
@@ -259,7 +259,7 @@ export function Cart() {
               </Link>
               <p className="mt-4 text-[10px] leading-relaxed text-muted">
                 Free standard shipping on orders over {formatPrice(SITE.freeShippingThreshold)}.
-                Secure checkout and 30-day returns.
+                Secure checkout and 30 day returns.
               </p>
             </aside>
           </div>

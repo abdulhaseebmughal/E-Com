@@ -209,7 +209,7 @@ export function ReviewCarousel({
                   {review.quote}
                 </blockquote>
                 <figcaption className="mt-5 text-[12px] font-bold uppercase tracking-[0.02em] text-ink">
-                  {review.name}, {review.publication}
+                  {review.name} {review.publication}
                 </figcaption>
               </div>
             </figure>

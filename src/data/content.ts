@@ -3,21 +3,21 @@ import { ASSETS } from "./assets";
 export const REVIEWS = [
   {
     quote:
-      "I am a regular at this fashion shop - their stylish clothes and accessories always keep me ahead of the trend.",
+      "I am a regular at this fashion shop their stylish clothes and accessories always keep me ahead of the trend.",
     name: "Madelyn George",
     publication: "Elle",
     avatar: ASSETS.reviewsAvatars[0],
   },
   {
     quote:
-      "The fashion shop has a diverse range of sizes and styles, which is great for all body types and tastes.",
+      "The fashion shop has a diverse range of sizes and styles which is great for all body types and tastes.",
     name: "Katrin McWell",
     publication: "Forbes",
     avatar: ASSETS.reviewsAvatars[1],
   },
   {
     quote:
-      "Beautiful pieces, honest sizing and fast delivery. Every order arrives wrapped like a gift and fits perfectly.",
+      "Beautiful pieces honest sizing and fast delivery. Every order arrives wrapped like a gift and fits perfectly.",
     name: "Monica Johns",
     publication: "Cosmopolitan",
     avatar: ASSETS.reviewsAvatars[2],
@@ -76,7 +76,7 @@ export const COLLECTION_BANNERS: CollectionSlide[][] = [
   [
     {
       eyebrow: "DISCOUNT",
-      title: "-30% for Spring Collection",
+      title: "30% off Spring Collection",
       to: "/shop?sale=true",
       image: ASSETS.collections.spring,
       imgClass: "object-[center_35%]",
@@ -101,7 +101,7 @@ export interface BrandEntry {
 
 /** Brands page directory. Logos are typographic wordmarks; swap `label`/`className` to restyle one. */
 export const BRAND_DIRECTORY: BrandEntry[] = [
-  { name: "Akris", filter: "Akris", label: "A-K-R-I-S-", className: "font-black tracking-[0.06em] text-[22px]" },
+  { name: "Akris", filter: "Akris", label: "AKRIS", className: "font-black tracking-[0.06em] text-[22px]" },
   { name: "Alexander McQueen", filter: "Alexander McQueen", label: "Alexander McQUEEN", className: "font-serif tracking-[-0.03em] text-[16px]" },
   { name: "Alice + Olivia", filter: "Alice + Olivia", label: "alice + olivia", sub: "BY STACEY BENDET", className: "font-light tracking-[0.22em] text-[16px]" },
   { name: "Allsaints", filter: "Allsaints", label: "ALLSAINTS", className: "font-serif tracking-[0.3em] text-[16px]" },
@@ -152,54 +152,54 @@ export interface ContentBlock {
 }
 
 export const SHOP_CONTENT: ContentBlock = {
-  eyebrow: "The MODERNO edit",
-  title: "Luxury Fashion, Thoughtfully Curated",
+  eyebrow: "The OSHALLO edit",
+  title: "Luxury Fashion Thoughtfully Curated",
   paragraphs: [
-    "MODERNO brings together womenswear, menswear, kidswear and accessories from the world's most considered labels. Every piece in the shop is chosen by our buying team for its fabric, its finish and its ability to stay relevant long after the season ends.",
-    "Browse sculptural evening gowns from Bottega Veneta and Yves Saint Laurent, relaxed denim from Frame and Isabel Marant, performance pieces from Nike and Zella, and finishing touches from Prada, Fendi and Dolce & Gabbana. Use the filters to narrow the edit by category, price, colour, size, textile, style or brand.",
-    "Not sure about fit? Each product page includes a detailed size guide with body measurements in inches and centimetres, and our client advisors are available Monday to Friday to help you choose. Orders over $500 ship free, and unworn pieces can be returned within 30 days.",
-    "We work only with brands and authorised partners, so every item arrives authentic, in its original packaging and wrapped in our signature black box — ready to keep or to give.",
+    "OSHALLO brings together womenswear menswear kidswear and accessories from the worlds most considered labels. Every piece in the shop is chosen by our buying team for its fabric its finish and its ability to stay relevant long after the season ends.",
+    "Browse sculptural evening gowns from Bottega Veneta and Yves Saint Laurent relaxed denim from Frame and Isabel Marant performance pieces from Nike and Zella and finishing touches from Prada Fendi and Dolce & Gabbana. Use the filters to narrow the edit by category price colour size textile style or brand.",
+    "Not sure about fit? Each product page includes a detailed size guide with body measurements in inches and centimetres and our client advisors are available Monday to Friday to help you choose. Orders over $500 ship free and unworn pieces can be returned within 30 days.",
+    "We work only with brands and authorised partners so every item arrives authentic in its original packaging and wrapped in our signature black box ready to keep or to give.",
   ],
 };
 
 export const BRANDS_CONTENT: ContentBlock = {
   eyebrow: "Our maisons",
-  title: "The World's Most Considered Labels",
+  title: "The Worlds Most Considered Labels",
   paragraphs: [
-    "From heritage houses such as Prada, Valentino and Burberry to modern names like Frame, Vuori and Zella, MODERNO partners with designers who share our belief in quality over quantity.",
-    "Each brand is sourced directly or through an authorised partner, so every piece arrives authentic and complete with original packaging. Select a logo above to explore that designer's full edit in the shop.",
-    "New labels join the store every season. Sign up to our newsletter to hear first when a new maison arrives, along with early access to sales and private appointments.",
+    "From heritage houses such as Prada Valentino and Burberry to modern names like Frame Vuori and Zella OSHALLO partners with designers who share our belief in quality over quantity.",
+    "Each brand is sourced directly or through an authorised partner so every piece arrives authentic and complete with original packaging. Select a logo above to explore that designers full edit in the shop.",
+    "New labels join the store every season. Sign up to our newsletter to hear first when a new maison arrives along with early access to sales and private appointments.",
   ],
 };
 
 export const BRAND_STORIES: Record<string, string> = {
   Prada:
-    "Prada time and time again proves themselves an influential force in the fashion industry. For over 100 years, Prada has designed and sold beautifully crafted and ingenious handbags, clothes, shoes, and accessories for women, men, and now children. Prada today has become synonymous with luxury goods and never fails to disappoint year-in and year-out.",
+    "Prada time and time again proves itself an influential force in the fashion industry. For over 100 years Prada has designed and sold beautifully crafted and ingenious handbags clothes shoes and accessories for women men and now children. Prada today has become synonymous with luxury goods and never fails to disappoint year in and year out.",
   "Yves Saint Laurent":
-    "French designer Yves Saint Laurent revolutionized the '60s and '70s with his menswear-inspired silhouettes; in 1983, he became the first living fashion designer to be honored by the Metropolitan Museum of Art. Today, creative director Anthony Vaccarello continues to redefine Parisian chic.",
+    "French designer Yves Saint Laurent revolutionized the 1960s and 1970s with his menswear inspired silhouettes. In 1983 he became the first living fashion designer to be honored by the Metropolitan Museum of Art. Today creative director Anthony Vaccarello continues to redefine Parisian chic.",
 };
 
 export const brandStoryFor = (brand: string) =>
   BRAND_STORIES[brand] ??
-  `${brand} pieces are selected by the MODERNO buying team for their craftsmanship, considered materials and lasting design. Each item is checked by our atelier before dispatch and arrives in its original packaging.`;
+  `${brand} pieces are selected by the OSHALLO buying team for their craftsmanship, considered materials and lasting design. Each item is checked by our atelier before dispatch and arrives in its original packaging.`;
 
 export const PRODUCT_REVIEWS = [
   {
     name: "Emma Watson",
-    date: "March 12, 2023",
+    date: "March 12 2023",
     rating: 5,
     text: "Beautiful quality and the fit is exactly as described in the size guide. It arrived beautifully wrapped and two days earlier than expected.",
   },
   {
     name: "Olivia Brown",
-    date: "February 28, 2023",
+    date: "February 28 2023",
     rating: 5,
-    text: "The fabric feels even better in person. I wore it to a wedding and received compliments all evening — worth every penny.",
+    text: "The fabric feels even better in person. I wore it to a wedding and received compliments all evening worth every penny.",
   },
 ];
 
 export const SIZE_CHART = {
-  note: "Measurements refer to body size, not garment size. If you are between sizes, we recommend taking the larger size.",
+  note: "Measurements refer to body size not garment size. If you are between sizes we recommend taking the larger size.",
   rows: [
     { size: "XS", us: "2", bust: [31, 32], waist: [24, 25], hip: [34, 35] },
     { size: "S", us: "4", bust: [33, 34], waist: [26, 27], hip: [36, 37] },
@@ -302,11 +302,11 @@ export const blogBySlug = (slug: string) => BLOG_POSTS.find((p) => p.slug === sl
 export const FAQS = [
   {
     q: "How long will my order take to arrive?",
-    a: "Standard delivery arrives within 3–5 business days, and express delivery within 1–2 business days. Orders placed before 2:00 PM on a business day are dispatched the same day.",
+    a: "Standard delivery arrives within 3 to 5 business days and express delivery within 1 to 2 business days. Orders placed before 2:00 PM on a business day are dispatched the same day.",
   },
   {
     q: "Do you ship internationally?",
-    a: "Yes. We ship to more than 60 countries. International orders usually arrive within 5–10 business days, and duties are calculated at checkout for supported destinations.",
+    a: "Yes. We ship to more than 60 countries. International orders usually arrive within 5 to 10 business days and duties are calculated at checkout for supported destinations.",
   },
   {
     q: "What is your returns policy?",
@@ -318,19 +318,19 @@ export const FAQS = [
   },
   {
     q: "How should I choose my size?",
-    a: "Each product page includes a size guide with body measurements. Our sizes run XS–XL and fit true to size unless noted. If you are between sizes, we recommend sizing up for a relaxed fit.",
+    a: "Each product page includes a size guide with body measurements. Our sizes run XS to XL and fit true to size unless noted. If you are between sizes we recommend sizing up for a relaxed fit.",
   },
   {
     q: "Can I change or cancel my order?",
-    a: "Orders can be changed or cancelled within one hour of purchase. After that, the parcel may already be in picking, but you can still return it once it arrives.",
+    a: "Orders can be changed or cancelled within one hour of purchase. After that the parcel may already be in picking but you can still return it once it arrives.",
   },
   {
     q: "Do you offer gift wrapping?",
-    a: "Yes — gift wrapping is available at checkout for a small fee. Orders arrive in our signature black box with a blank card and no pricing information.",
+    a: "Yes gift wrapping is available at checkout for a small fee. Orders arrive in our signature black box with a blank card and no pricing information.",
   },
   {
     q: "How do I care for my garments?",
-    a: "Care instructions are printed on the label of every piece and listed on each product page under Details & Care. When in doubt, a specialist dry cleaner is the safest choice.",
+    a: "Care instructions are printed on the label of every piece and listed on each product page under Details & Care. When in doubt a specialist dry cleaner is the safest choice.",
   },
 ];
 
@@ -338,23 +338,23 @@ export const CAREERS = [
   {
     title: "Senior Pattern Cutter",
     location: "Karachi",
-    type: "Full-time",
+    type: "Full time",
     description:
-      "Work alongside our head cutter to develop patterns for the women's and men's collections. Five or more years of luxury tailoring experience required.",
+      "Work alongside our head cutter to develop patterns for the womens and mens collections. Five or more years of luxury tailoring experience required.",
   },
   {
-    title: "E-Commerce Stylist",
+    title: "Ecommerce Stylist",
     location: "Lahore · Hybrid",
-    type: "Full-time",
+    type: "Full time",
     description:
-      "Shape the visual language of moderno.com — from PDP styling to seasonal edits. A strong editorial eye and commercial instinct are essential.",
+      "Shape the visual language of oshallo.com from PDP styling to seasonal edits. A strong editorial eye and commercial instinct are essential.",
   },
   {
     title: "Client Advisor",
     location: "Islamabad",
-    type: "Full-time",
+    type: "Full time",
     description:
-      "Deliver a personal, informed experience for our private clients in the flagship salon. Experience in luxury retail and a genuine love of fashion required.",
+      "Deliver a personal informed experience for our private clients in the flagship salon. Experience in luxury retail and a genuine love of fashion required.",
   },
 ];
 
@@ -365,11 +365,11 @@ export const ABOUT_VALUES = [
   },
   {
     title: "Honest Materials",
-    text: "We work with mills that can trace their fibre back to the source, favouring wool, silk, linen and leather that age beautifully.",
+    text: "We work with mills that can trace their fibre back to the source favouring wool silk linen and leather that age beautifully.",
   },
   {
     title: "Human Service",
-    text: "Our advisors are stylists, not salespeople. They will tell you when something is wrong — and when nothing is needed at all.",
+    text: "Our advisors are stylists not salespeople. They will tell you when something is wrong and when nothing is needed at all.",
   },
 ];
 

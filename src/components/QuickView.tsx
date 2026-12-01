@@ -149,7 +149,7 @@ export function QuickView() {
             {product.sizes.length > 1 && (
               <div className="mt-6">
                 <div className="flex items-center justify-between">
-                  <p className="field-label">Size{size ? ` — ${size}` : ""}</p>
+                  <p className="field-label">Size{size ? ` ${size}` : ""}</p>
                   {product.category !== "accessories" && (
                     <button
                       type="button"

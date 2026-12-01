@@ -6,7 +6,8 @@ import { ProductCarousel } from "../components/Carousel";
 import { Collapse } from "../components/Collapse";
 import { useGarmentVariants, VariantLayers } from "../components/GarmentVariants";
 import { Modal } from "../components/Modal";
-import { NotifyModal, ProductCard, StockBadge, StockBar } from "../components/ProductCard";
+import { NotifyModal, ProductCard, StatusStamp, StockBar, isOnSale } from "../components/ProductCard";
+import { StockStatusMenu } from "../components/ComingSoon";
 import { PageMeta } from "../components/PageMeta";
 import { Breadcrumb } from "../components/SectionTitle";
 import { SizeGuideModal } from "../components/SizeGuide";
@@ -77,12 +78,12 @@ function ReviewForm({ productName }: { productName: string }) {
     setError("");
     setRating(0);
     setForm({ text: "", name: "", email: "" });
-    toast("Thank you! Your review is awaiting approval.");
+    toast("Thank you. Your review is awaiting approval.");
   };
 
   return (
     <form onSubmit={submit} className="mt-6 border-t border-line pt-6" noValidate>
-      <p className="text-[12px] font-bold uppercase tracking-[0.02em] text-ink">Add a review for “{productName}”</p>
+      <p className="text-[12px] font-bold uppercase tracking-[0.02em] text-ink">Add a review for {productName}</p>
       <div className="mt-4 flex items-center gap-3">
         <span className="text-[12px]">Your rating *</span>
         <div className="flex" role="radiogroup" aria-label="Your rating">
@@ -255,10 +256,10 @@ export function ProductDetail() {
   const additionalInfo = [
     ["Brand", product.brand],
     ["Category", `${categoryLabel} / ${product.subcategory}`],
-    needsSize ? ["Size", product.sizes.join(", ")] : null,
-    product.colors?.length ? ["Color", product.colors.map((c) => c.name).join(", ")] : null,
+    needsSize ? ["Size", product.sizes.join(" · ")] : null,
+    product.colors?.length ? ["Color", product.colors.map((c) => c.name).join(" · ")] : null,
     product.textile ? ["Textile", product.textile] : null,
-    product.style?.length ? ["Style", product.style.join(", ")] : null,
+    product.style?.length ? ["Style", product.style.join(" · ")] : null,
   ].filter((row): row is string[] => Boolean(row));
 
   return (
@@ -299,8 +300,10 @@ export function ProductDetail() {
                 </div>
               ))}
             </div>
-            {flagBadges.length > 0 && (
-              <div className="pointer-events-none absolute left-3 top-3 flex gap-1">
+            {(flagBadges.length > 0 || product.outOfStock || isOnSale(product)) && (
+              <div className="pointer-events-none absolute left-3 top-3 z-10 flex flex-wrap items-center gap-1.5">
+                {product.outOfStock && <StatusStamp kind="sold" size="md" />}
+                {isOnSale(product) && <StatusStamp kind="sale" size="md" />}
                 {flagBadges.map((badge) => (
                   <span key={badge} className="border border-ink bg-white px-2 py-1 text-[10px] font-semibold uppercase leading-none tracking-label">
                     {badge}
@@ -394,8 +397,8 @@ export function ProductDetail() {
 
           <div className="mt-5 flex flex-wrap items-center gap-3">
             {product.discountPct && (
-              <span className="border border-coral px-1.5 py-1 text-[10px] font-semibold leading-none text-coral">
-                -{product.discountPct}%
+              <span className="text-[11px] font-semibold uppercase leading-none tracking-label text-ink">
+                {product.discountPct}% off
               </span>
             )}
             <span className="text-[18px] font-medium">{formatPriceRange(product.price, product.priceMax)}</span>
@@ -517,7 +520,7 @@ export function ProductDetail() {
             >
               Add to cart
             </button>
-            <StockBadge product={product} />
+            <StockStatusMenu status={product.stockStatus} />
           </div>
 
           <div className="mt-5 flex flex-wrap items-center gap-x-7 gap-y-3 text-[11px] font-semibold uppercase tracking-[0.04em]">

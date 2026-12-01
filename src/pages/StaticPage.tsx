@@ -28,22 +28,22 @@ const PAGES: Record<Kind, PageContent> = {
       {
         heading: "Delivery options",
         bullets: [
-          "Standard delivery — 3–5 business days. $15, free on orders over $500.",
-          "Express delivery — 1–2 business days. $30.",
-          "Same-day Manhattan delivery — available on request for orders placed before 12:00 PM.",
+          "Standard delivery 3 to 5 business days. $15 free on orders over $500.",
+          "Express delivery 1 to 2 business days. $30.",
+          "Same day Manhattan delivery available on request for orders placed before 12:00 PM.",
         ],
       },
       {
         heading: "Processing times",
         paragraphs: [
-          "Orders placed before 2:00 PM on a business day are dispatched the same day. Orders placed after 2:00 PM, at weekends or on public holidays are dispatched on the next business day.",
-          "During seasonal launches and sale periods, processing may take up to two additional business days. We will notify you if your order is affected.",
+          "Orders placed before 2:00 PM on a business day are dispatched the same day. Orders placed after 2:00 PM at weekends or on public holidays are dispatched on the next business day.",
+          "During seasonal launches and sale periods processing may take up to two additional business days. We will notify you if your order is affected.",
         ],
       },
       {
         heading: "International delivery",
         paragraphs: [
-          "We ship to more than 60 countries. International orders usually arrive within 5–10 business days. Duties and taxes are calculated at checkout for supported destinations; where they are not, the recipient is responsible for any import charges.",
+          "We ship to more than 60 countries. International orders usually arrive within 5 to 10 business days. Duties and taxes are calculated at checkout for supported destinations; where they are not the recipient is responsible for any import charges.",
         ],
       },
       {
@@ -57,12 +57,12 @@ const PAGES: Record<Kind, PageContent> = {
   returns: {
     title: "Returns",
     intro:
-      "If a piece is not right, you have 30 days from delivery to return it for a full refund. Returns are simple, and exchanges are always free.",
+      "If a piece is not right you have 30 days from delivery to return it for a full refund. Returns are simple and exchanges are always free.",
     sections: [
       {
-        heading: "The 30-day policy",
+        heading: "The 30 day policy",
         paragraphs: [
-          "Unworn pieces in their original packaging, with all tags attached, can be returned within 30 days of delivery. Beauty, lingerie and earrings are final sale for hygiene reasons unless faulty.",
+          "Unworn pieces in their original packaging with all tags attached can be returned within 30 days of delivery. Beauty lingerie and earrings are final sale for hygiene reasons unless faulty.",
         ],
       },
       {
@@ -77,7 +77,7 @@ const PAGES: Record<Kind, PageContent> = {
       {
         heading: "Refunds",
         paragraphs: [
-          "Refunds are issued to the original payment method within 5–7 business days of your return arriving at our studio. Shipping charges are refunded only if the item was faulty or incorrect.",
+          "Refunds are issued to the original payment method within 5 to 7 business days of your return arriving at our studio. Shipping charges are refunded only if the item was faulty or incorrect.",
         ],
       },
       {
@@ -91,19 +91,19 @@ const PAGES: Record<Kind, PageContent> = {
   careers: {
     title: "Careers",
     intro:
-      "We are a small team of makers, stylists and advisors who care deeply about craft. If that sounds like you, we would love to hear from you.",
+      "We are a small team of makers stylists and advisors who care deeply about craft. If that sounds like you we would love to hear from you.",
     sections: [
       {
-        heading: "Working at MODERNO",
+        heading: "Working at OSHALLO",
         paragraphs: [
-          "We hire slowly and invest in the people who join us. Everyone works closely with the collection, whether they are cutting a pattern, styling a shoot or advising a client.",
-          "Our studio is in Karachi, with flexible hybrid arrangements for office-based roles. We offer competitive pay, generous product allowance and a genuine commitment to development.",
+          "We hire slowly and invest in the people who join us. Everyone works closely with the collection whether they are cutting a pattern styling a shoot or advising a client.",
+          "Our studio is in Karachi with flexible hybrid arrangements for office based roles. We offer competitive pay generous product allowance and a genuine commitment to development.",
         ],
       },
       {
         heading: "How we hire",
         paragraphs: [
-          "Every application is read by a person, not a filter. We usually run two conversations and a paid trial project. We always give feedback, whatever the outcome.",
+          "Every application is read by a person not a filter. We usually run two conversations and a paid trial project. We always give feedback whatever the outcome.",
         ],
       },
     ],
@@ -111,36 +111,36 @@ const PAGES: Record<Kind, PageContent> = {
   terms: {
     title: "Terms & Conditions",
     intro:
-      "These terms govern your use of the MODERNO storefront and the purchase of products from us. By placing an order you agree to them.",
+      "These terms govern your use of the OSHALLO storefront and the purchase of products from us. By placing an order you agree to them.",
     sections: [
       {
         heading: "Orders and acceptance",
         paragraphs: [
-          "An order is an offer to purchase. A contract is formed only when we confirm dispatch by email. We may decline an order where a product is unavailable, the price is incorrect or fraud is suspected.",
+          "An order is an offer to purchase. A contract is formed only when we confirm dispatch by email. We may decline an order where a product is unavailable the price is incorrect or fraud is suspected.",
         ],
       },
       {
         heading: "Pricing and payment",
         paragraphs: [
-          "Prices are shown in US dollars and include applicable sales tax where required. Payment is taken at the time of order. If an error in pricing is discovered before dispatch, we will contact you before proceeding.",
+          "Prices are shown in US dollars and include applicable sales tax where required. Payment is taken at the time of order. If an error in pricing is discovered before dispatch we will contact you before proceeding.",
         ],
       },
       {
-        heading: "Shipping, returns and risk",
+        heading: "Shipping returns and risk",
         paragraphs: [
-          "Delivery estimates are not guaranteed. Risk in the products passes to you on delivery. Returns are governed by our Returns policy, which forms part of these terms.",
+          "Delivery estimates are not guaranteed. Risk in the products passes to you on delivery. Returns are governed by our Returns policy which forms part of these terms.",
         ],
       },
       {
         heading: "Intellectual property",
         paragraphs: [
-          "All content on this site — including photography, copy and the MODERNO name — is owned by us or our licensors and may not be reproduced without written permission.",
+          "All content on this site including photography copy and the OSHALLO name is owned by us or our licensors and may not be reproduced without written permission.",
         ],
       },
       {
         heading: "Liability and governing law",
         paragraphs: [
-          "Nothing in these terms limits liability that cannot be limited by law. Subject to that, our liability is limited to the value of the products you purchased. These terms are governed by the laws of Pakistan.",
+          "Nothing in these terms limits liability that cannot be limited by law. Subject to that our liability is limited to the value of the products you purchased. These terms are governed by the laws of Pakistan.",
         ],
       },
     ],
@@ -153,13 +153,13 @@ const PAGES: Record<Kind, PageContent> = {
       {
         heading: "Information we collect",
         paragraphs: [
-          "We collect the details you provide when you place an order, create an account, contact us or subscribe to our newsletter: your name, contact details, delivery address and order history. Payment card details are processed by our payment provider and never stored by us.",
+          "We collect the details you provide when you place an order create an account contact us or subscribe to our newsletter: your name contact details delivery address and order history. Payment card details are processed by our payment provider and never stored by us.",
         ],
       },
       {
         heading: "How we use your information",
         bullets: [
-          "To process, deliver and support your orders.",
+          "To process deliver and support your orders.",
           "To respond to enquiries and manage returns.",
           "To send marketing communications where you have opted in.",
           "To keep the site secure and understand how it is used.",
@@ -168,19 +168,19 @@ const PAGES: Record<Kind, PageContent> = {
       {
         heading: "Sharing",
         paragraphs: [
-          "We share data only with partners who help us operate the store — delivery couriers, payment processors and analytics providers — and only as necessary. They are contractually required to protect it.",
+          "We share data only with partners who help us operate the store delivery couriers payment processors and analytics providers and only as necessary. They are contractually required to protect it.",
         ],
       },
       {
         heading: "Cookies",
         paragraphs: [
-          "We use essential cookies to keep your bag and wishlist working, and optional analytics cookies to improve the store. You can clear or block cookies in your browser at any time.",
+          "We use essential cookies to keep your bag and wishlist working and optional analytics cookies to improve the store. You can clear or block cookies in your browser at any time.",
         ],
       },
       {
         heading: "Your rights",
         paragraphs: [
-          "You may request access to, correction of, or deletion of your personal data at any time by contacting our advisors. You can unsubscribe from marketing using the link in every email.",
+          "You may request access to correction of or deletion of your personal data at any time by contacting our advisors. You can unsubscribe from marketing using the link in every email.",
         ],
       },
     ],

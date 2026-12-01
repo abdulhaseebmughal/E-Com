@@ -32,7 +32,7 @@ export function Wishlist() {
 
   return (
     <>
-      <PageMeta title="Wishlist" description="The pieces you have saved at MODERNO." />
+      <PageMeta title="Wishlist" description="The pieces you have saved at OSHALLO." />
       <PageHeader
         title="Wishlist"
         breadcrumb={[{ label: "Home", to: "/" }, { label: "Wishlist" }]}

@@ -78,15 +78,15 @@ const core: Seed[] = [
     colors: [black, navy, brown],
     style: ["For Holidays"],
     description:
-      "A shapely halter dress designed with slinky crossback straps and a leg-baring slit is an elegant option for your upcoming event.",
+      "A shapely halter dress designed with slinky crossback straps and a leg baring slit is an elegant option for your upcoming event.",
     sizes: ["2", "4", "6", "8"],
     details: [
-      "42\" center front length",
+      "42 inch center front length",
       "Halter neck",
       "Sleeveless",
       "Lined",
-      "95% polyester, 5% spandex",
-      "Machine wash, line dry",
+      "95% polyester 5% spandex",
+      "Machine wash line dry",
       "Imported",
     ],
   },
@@ -101,9 +101,9 @@ const core: Seed[] = [
     badges: [],
     colors: [{ name: "Champagne", hex: "#d9c8a9" }],
     description:
-      "Gathers and plissé pleating multiply the shimmer radiating from this strapless gown styled with a twist-detail sweetheart neck from a perfect-drape silk blend.",
+      "Gathers and plissé pleating multiply the shimmer radiating from this strapless gown styled with a twist detail sweetheart neck from a perfect drape silk blend.",
     sizes: APPAREL,
-    details: ["Sweetheart neckline", "Silk-blend lamé", "Concealed side zip", "Dry clean only"],
+    details: ["Sweetheart neckline", "Silk blend lamé", "Concealed side zip", "Dry clean only"],
   },
   {
     id: "P03",
@@ -117,16 +117,16 @@ const core: Seed[] = [
     colors: [{ name: "Camel", hex: "#c4956a" }],
     rating: 5,
     description:
-      "An oversized rosette unites the two halves of this arresting ruched gown sewn from crepe-textured jersey.",
+      "An oversized rosette unites the two halves of this arresting ruched gown sewn from crepe textured jersey.",
     sizes: APPAREL,
     details: [
-      "Hidden back-zip closure",
-      "High V-neck",
+      "Hidden back zip closure",
+      "High V neck",
       "Long sleeves",
       "100% viscose",
       "Dry clean",
       "Made in Italy",
-      "Women's Designer Clothing",
+      "Womens Designer Clothing",
     ],
   },
   {
@@ -143,9 +143,9 @@ const core: Seed[] = [
     colors: [ivory],
     textile: "Wool",
     description:
-      "A pair of pockets is often the best thing a dress can offer, and when they appear with the iconic Valentino logo, they really reach perfection.",
+      "A pair of pockets is often the best thing a dress can offer and when they appear with the iconic Valentino logo they really reach perfection.",
     sizes: APPAREL,
-    details: ["Wool-silk blend", "Patch pockets", "Tonal V logo", "Dry clean only"],
+    details: ["Wool silk blend", "Patch pockets", "Tonal V logo", "Dry clean only"],
   },
   {
     id: "P05",
@@ -159,9 +159,9 @@ const core: Seed[] = [
     colors: [black],
     rating: 5,
     description:
-      "McCartney leans into her eponymous label's origins with early aughts-inspired pieces like this pleated satin maxi dress with cutouts and a crystal-wrapped belt.",
+      "McCartney leans into her eponymous labels origins with early aughts inspired pieces like this pleated satin maxi dress with cutouts and a crystal wrapped belt.",
     sizes: APPAREL,
-    details: ["Hand-set crystal embellishment", "Cutout bodice", "Knife pleats", "Made in Italy"],
+    details: ["Hand set crystal embellishment", "Cutout bodice", "Knife pleats", "Made in Italy"],
   },
   {
     id: "P06",
@@ -174,7 +174,7 @@ const core: Seed[] = [
     badges: [],
     colors: [{ name: "Multi", hex: "#8d6b4a" }],
     description:
-      "Missoni's famed zigzag motif is set off with chic shimmer on this figure-following maxi with shoulder-baring cutaways and a thigh-high back slit.",
+      "Missonis famed zigzag motif is set off with chic shimmer on this figure following maxi with shoulder baring cutaways and a thigh high back slit.",
     sizes: APPAREL,
     details: ["Signature zigzag knit", "Lamé yarn", "Sleeveless maxi", "Made in Italy"],
   },
@@ -190,7 +190,7 @@ const core: Seed[] = [
     colors: [brown],
     textile: "Wool",
     description:
-      "Each of the four fibers comprising this dress makes a noticeable contribution to its texture, drape, sheen and comfort, making this a staple for the season.",
+      "Each of the four fibers comprising this dress makes a noticeable contribution to its texture drape sheen and comfort making this a staple for the season.",
     sizes: APPAREL,
     details: ["High neckline", "Wool blend", "Side slits", "Dry clean only"],
   },
@@ -205,15 +205,15 @@ const core: Seed[] = [
     badges: [],
     colors: [{ name: "White", hex: "#f4f2ee" }],
     description:
-      "Luminous clear sequins light up the iconic Missoni stripes on this fine-gauge bouclé sweater-dress highlighted with a leg-baring side slit.",
+      "Luminous clear sequins light up the iconic Missoni stripes on this fine gauge bouclé sweater dress highlighted with a leg baring side slit.",
     sizes: APPAREL,
-    details: ["Sequin-embellished knit", "Fine-gauge bouclé", "Side slit", "Made in Italy"],
+    details: ["Sequin embellished knit", "Fine gauge bouclé", "Side slit", "Made in Italy"],
   },
   {
     id: "P09",
     slug: "bottega-veneta-sequin-textured-a-line-gown",
     brand: "Bottega Veneta",
-    name: "Sequin Textured Knit A-Line Gown",
+    name: "Sequin Textured Knit A Line Gown",
     category: "women",
     subcategory: "Dresses",
     price: 6500,
@@ -223,9 +223,9 @@ const core: Seed[] = [
     colors: [{ name: "Taupe", hex: "#a8998a" }],
     style: ["Fit & Flare"],
     description:
-      "Shimmering sequins illuminate the textured knit of this occasion-worthy gown in a simply elegant A-line cut.",
+      "Shimmering sequins illuminate the textured knit of this occasion worthy gown in a simply elegant A line cut.",
     sizes: APPAREL,
-    details: ["Sequin textured knit", "A-line silhouette", "Hidden back zip", "Made in Italy"],
+    details: ["Sequin textured knit", "A line silhouette", "Hidden back zip", "Made in Italy"],
   },
   {
     id: "P10",
@@ -238,7 +238,7 @@ const core: Seed[] = [
     badges: [],
     colors: [navy],
     description:
-      "A bateau neck and back-bearing drape bring modern elegance to a column gown fashioned with a captivating metallic finish.",
+      "A bateau neck and back bearing drape bring modern elegance to a column gown fashioned with a captivating metallic finish.",
     sizes: APPAREL,
     details: ["Bateau neckline", "Metallic lace", "Back drape", "Fully lined"],
   },
@@ -254,9 +254,9 @@ const core: Seed[] = [
     colors: [{ name: "Charcoal", hex: "#3b3b3b" }],
     stockStatus: "in_stock",
     description:
-      "Built from moisture-wicking fabric and fitted with a no-slip waistband, these stretchy, figure-sculpting leggings keep you cool as your workout warms up.",
+      "Built from moisture wicking fabric and fitted with a no slip waistband these stretchy figure sculpting leggings keep you cool as your workout warms up.",
     sizes: APPAREL,
-    details: ["High-rise waistband", "Four-way stretch", "Hidden waistband pocket", "Machine wash"],
+    details: ["High rise waistband", "Four way stretch", "Hidden waistband pocket", "Machine wash"],
   },
   {
     id: "P12",
@@ -284,9 +284,9 @@ const core: Seed[] = [
     badges: ["FEATURED"],
     colors: [ivory],
     description:
-      "A breathable open stitch elevates the performance-ready comfort of an easy-fitting pullover finished with an adjustable drawstring at the hem.",
+      "A breathable open stitch elevates the performance ready comfort of an easy fitting pullover finished with an adjustable drawstring at the hem.",
     sizes: APPAREL,
-    details: ["Open-stitch knit", "Dropped shoulders", "Drawstring hem", "Dry clean only"],
+    details: ["Open stitch knit", "Dropped shoulders", "Drawstring hem", "Dry clean only"],
   },
   {
     id: "P14",
@@ -316,7 +316,7 @@ const core: Seed[] = [
     badges: ["-6%", "FEATURED"],
     colors: [{ name: "Charcoal", hex: "#2f2f2f" }],
     description:
-      "An adjustable drawstring cinches the wide hemline of this comfort-first fleece pullover with a slouchy turtleneck and thumbhole cuffs.",
+      "An adjustable drawstring cinches the wide hemline of this comfort first fleece pullover with a slouchy turtleneck and thumbhole cuffs.",
     sizes: APPAREL,
     details: ["Brushed fleece", "Slouchy turtleneck", "Drawstring hem", "Machine wash cold"],
   },
@@ -331,9 +331,9 @@ const core: Seed[] = [
     badges: [],
     colors: [{ name: "Indigo", hex: "#39475f" }],
     description:
-      "East meets West in these straight-leg jeans cut from stretch-kissed cotton denim and hand dyed using a traditional Shibori technique.",
+      "East meets West in these straight leg jeans cut from stretch kissed cotton denim and hand dyed using a traditional Shibori technique.",
     sizes: APPAREL,
-    details: ["High-rise straight leg", "Shibori hand-dyed wash", "Five-pocket construction", "Machine wash cold"],
+    details: ["High rise straight leg", "Shibori hand dyed wash", "Five pocket construction", "Machine wash cold"],
   },
   {
     id: "P17",
@@ -346,9 +346,9 @@ const core: Seed[] = [
     badges: ["FEATURED"],
     colors: [{ name: "Black wash", hex: "#26262a" }],
     description:
-      "An elongated length highlights the leggy silhouette of these mid-rise, form-fitting skinny jeans that are subtly faded at the edges for character.",
+      "An elongated length highlights the leggy silhouette of these mid rise form fitting skinny jeans that are subtly faded at the edges for character.",
     sizes: APPAREL,
-    details: ["Mid-rise skinny fit", "Ankle length", "Soft stretch denim", "Machine wash cold"],
+    details: ["Mid rise skinny fit", "Ankle length", "Soft stretch denim", "Machine wash cold"],
   },
   {
     id: "P18",
@@ -378,9 +378,9 @@ const core: Seed[] = [
     badges: [],
     colors: [{ name: "Light denim", hex: "#a8b7c6" }],
     style: ["Casual"],
-    description: "Rock a casual-cool vibe in these light-wash jeans shorts designed with a comfy high waist.",
+    description: "Rock a casual cool vibe in these light wash jeans shorts designed with a comfy high waist.",
     sizes: APPAREL,
-    details: ["High-rise fit", "Rolled hem", "Five-pocket construction", "Machine wash cold"],
+    details: ["High rise fit", "Rolled hem", "Five pocket construction", "Machine wash cold"],
   },
   {
     id: "P20",
@@ -395,9 +395,9 @@ const core: Seed[] = [
     badges: ["-33%"],
     colors: [black],
     stock: { sold: 11, available: 9 },
-    description: "A relaxed fit boosts the laid-back vibe.",
+    description: "A relaxed fit boosts the laid back vibe.",
     sizes: APPAREL,
-    details: ["Mid-rise cutoff", "Rolled hem", "Rigid denim", "Machine wash cold"],
+    details: ["Mid rise cutoff", "Rolled hem", "Rigid denim", "Machine wash cold"],
   },
   {
     id: "P21",
@@ -410,7 +410,7 @@ const core: Seed[] = [
     badges: ["FEATURED"],
     colors: [black],
     description:
-      "Create a smooth look under outfits with a stretch-cotton bodysuit that seamlessly shapes the stomach, waist, hips and bottom.",
+      "Create a smooth look under outfits with a stretch cotton bodysuit that seamlessly shapes the stomach waist hips and bottom.",
     sizes: APPAREL,
     details: ["Contour knit", "Snap gusset closure", "Scoop neckline", "Machine wash cold"],
   },
@@ -440,7 +440,7 @@ const core: Seed[] = [
     colors: [black],
     stock: { sold: 6, available: 4 },
     description:
-      "Leave little to the imagination in this seductively strappy teddy that pairs a tempting open-cup underwire body with a removable harness and garter straps.",
+      "Leave little to the imagination in this seductively strappy teddy that pairs a tempting open cup underwire body with a removable harness and garter straps.",
     sizes: ["XS", "S", "M", "L"],
     details: ["Harness strap detail", "Stretch tulle", "Adjustable closures", "Hand wash"],
   },
@@ -448,16 +448,16 @@ const core: Seed[] = [
     id: "P24",
     slug: "oh-la-la-cheri-lace-bra-set",
     brand: "Oh La La Cheri",
-    name: "Lace Underwire Bra, G-String & Garter Belt Set",
+    name: "Lace Underwire Bra G String & Garter Belt Set",
     category: "women",
     subcategory: "Lingerie",
     price: 350,
     badges: [],
     colors: [black],
     description:
-      "Leave little to the imagination in this seductively sultry lace set that pairs an underwire bra with a barely there thong and tie-back garter belt.",
+      "Leave little to the imagination in this seductively sultry lace set that pairs an underwire bra with a barely there thong and tie back garter belt.",
     sizes: ["XS", "S", "M", "L"],
-    details: ["Three-piece set", "Floral lace", "Underwire support", "Hand wash"],
+    details: ["Three piece set", "Floral lace", "Underwire support", "Hand wash"],
   },
 ];
 
@@ -484,9 +484,9 @@ const extras: ExtraSeed[] = [
   // ---- MEN (14)
   { id: "M01", brand: "Hugo Boss", name: "Twinford Tailored Wool Suit", category: "men", subcategory: "Suits", price: 1290, colors: [{ name: "Navy", hex: "#26334a" }], rating: 4.8, badges: ["BEST SELLER"], textile: "Wool" },
   { id: "M02", brand: "Burberry", name: "Kensington Heritage Trench Coat", category: "men", subcategory: "Outerwear", price: 2390, oldPrice: 2890, discountPct: 17, badges: ["-17%"], colors: [{ name: "Honey", hex: "#c4a675" }], rating: 4.9, stock: { sold: 14, available: 6 } },
-  { id: "M03", brand: "Prada", name: "Re-Nylon Zip Overshirt", category: "men", subcategory: "Outerwear", price: 1150, colors: [black] },
+  { id: "M03", brand: "Prada", name: "Re Nylon Zip Overshirt", category: "men", subcategory: "Outerwear", price: 1150, colors: [black] },
   { id: "M04", brand: "The Row", name: "Demir Wool Blazer", category: "men", subcategory: "Suits", price: 2900, colors: [{ name: "Charcoal", hex: "#3c3c3c" }], rating: 5, textile: "Wool" },
-  { id: "M05", brand: "Hugo Boss", name: "Slim-Fit Cotton Poplin Shirt", category: "men", subcategory: "Shirts", price: 120, colors: [{ name: "White", hex: "#f4f2ee" }] },
+  { id: "M05", brand: "Hugo Boss", name: "Slim Fit Cotton Poplin Shirt", category: "men", subcategory: "Shirts", price: 120, colors: [{ name: "White", hex: "#f4f2ee" }] },
   { id: "M06", brand: "Frame", name: "Traveler Midweight Trousers", category: "men", subcategory: "Trousers", price: 290, colors: [{ name: "Stone", hex: "#b9ad9b" }] },
   { id: "M07", brand: "Prada", name: "Cashmere Crewneck Sweater", category: "men", subcategory: "Knitwear", price: 1450, badges: ["FEATURED"], colors: [{ name: "Grey", hex: "#8f8f8f" }], rating: 4.9 },
   { id: "M08", brand: "Burberry", name: "Herringbone Wool Car Coat", category: "men", subcategory: "Outerwear", price: 1890, colors: [{ name: "Camel", hex: "#b08b5c" }], textile: "Wool" },
@@ -505,7 +505,7 @@ const extras: ExtraSeed[] = [
   { id: "K05", brand: "Burberry", name: "Kids Vintage Check Sneakers", category: "kids", subcategory: "Shoes", price: 270, sizes: ["28", "29", "30", "31", "32"], colors: [{ name: "Beige", hex: "#d9ccb4" }] },
   { id: "K06", brand: "Frame", name: "Mini Denim Trucker Jacket", category: "kids", subcategory: "Outerwear", price: 180, colors: [{ name: "Denim", hex: "#5d7896" }] },
   { id: "K07", brand: "Nike", name: "Kids Sportswear Club Hoodie", category: "kids", subcategory: "Tops", price: 55, colors: [{ name: "Grey", hex: "#9c9c9c" }] },
-  { id: "K08", brand: "Nike", name: "Kids Dri-FIT Leggings", category: "kids", subcategory: "Bottoms", price: 40, colors: [black] },
+  { id: "K08", brand: "Nike", name: "Kids Dri FIT Leggings", category: "kids", subcategory: "Bottoms", price: 40, colors: [black] },
   { id: "K09", brand: "Bonpoint", name: "Corduroy Pinafore Dress", category: "kids", subcategory: "Dresses", price: 240, colors: [{ name: "Chestnut", hex: "#7d5337" }] },
   { id: "K10", brand: "Moncler Enfant", name: "Kids Padded Vest", category: "kids", subcategory: "Outerwear", price: 480, badges: ["FEATURED"], colors: [{ name: "Navy", hex: "#233149" }] },
   { id: "K11", brand: "Burberry", name: "Kids Wool Button Cardigan", category: "kids", subcategory: "Tops", price: 220, colors: [{ name: "Camel", hex: "#bd9a70" }], textile: "Wool" },
@@ -531,16 +531,16 @@ const extras: ExtraSeed[] = [
 ];
 
 const extraDescriptions: Record<Category, string> = {
-  women: "A considered piece from the women's edit, cut to move easily and made to last for seasons.",
-  men: "Cut with a confident shoulder and a clean finish, this piece brings quiet structure to an everyday wardrobe.",
-  kids: "Considered, hard-wearing and easy to move in — a small-scale piece made with the same standards as the main line.",
-  accessories: "A considered finishing piece, made from materials chosen to age well and designed to be carried for years.",
+  women: "A considered piece from the womens edit cut to move easily and made to last for seasons.",
+  men: "Cut with a confident shoulder and a clean finish this piece brings quiet structure to an everyday wardrobe.",
+  kids: "Considered hard wearing and easy to move in. A small scale piece made with the same standards as the main line.",
+  accessories: "A considered finishing piece made from materials chosen to age well and designed to be carried for years.",
 };
 
 const extraDetails: Record<Category, string[]> = {
   women: ["Relaxed fit", "Premium fabric", "Imported", "Dry clean only"],
   men: ["Modern tailored fit", "Premium Italian cloth", "Made in Italy", "Dry clean only"],
-  kids: ["Soft, durable fabric", "Designed for movement", "Machine wash cold", "Imported"],
+  kids: ["Soft durable fabric", "Designed for movement", "Machine wash cold", "Imported"],
   accessories: ["Signature hardware", "Protective dust bag included", "Made in Italy", "Specialist clean only"],
 };
 

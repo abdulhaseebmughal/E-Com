@@ -1,8 +1,8 @@
 export const SITE = {
-  brandName: "MODERNO",
+  brandName: "OSHALLO",
   logo: "/assets/ricky-1723893050.svg",
   announcement: "BEST SPECIAL OFFERS 40% OFF",
-  tagline: "Luxury fashion, considered.",
+  tagline: "Luxury fashion considered.",
   /** Store addresses shown on the Contacts page; the first one is the head office. */
   addresses: [
     "Shop 14 Dolmen Mall Clifton Block 4 Karachi Pakistan",
@@ -125,8 +125,8 @@ export const MEGA_MENU: { title: string; to: string; links: NavLink[] }[] = [
 ];
 
 export const CATEGORIES = [
-  { key: "women", label: "WOMEN", description: "Ready-to-wear with an editorial edge." },
-  { key: "men", label: "MEN", description: "Modern tailoring, softened for every day." },
+  { key: "women", label: "WOMEN", description: "Ready to wear with an editorial edge." },
+  { key: "men", label: "MEN", description: "Modern tailoring softened for every day." },
   { key: "kids", label: "KIDS", description: "Considered pieces for smaller wardrobes." },
   { key: "accessories", label: "ACCESSORIES", description: "The finishing note to every look." },
 ] as const;

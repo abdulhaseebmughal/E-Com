@@ -58,7 +58,7 @@ export function SmartImage({
       {failed ? (
         <div className="absolute inset-0 flex items-center justify-center bg-[#f3f3f3]">
           <span className="text-[10px] font-medium uppercase tracking-wide2 text-soft-muted">
-            {alt || "MODERNO"}
+            {alt || "OSHALLO"}
           </span>
         </div>
       ) : (

@@ -5,6 +5,7 @@ import { Header } from "./Header";
 import { Marquee } from "./Marquee";
 import { MobileMenu } from "./MobileMenu";
 import { QuickView } from "./QuickView";
+import { ComingSoonModal } from "./ComingSoon";
 import { SmoothScroll } from "./SmoothScroll";
 import { SearchOverlay } from "./SearchOverlay";
 import { Toasts } from "./Toasts";
@@ -25,6 +26,7 @@ export function Layout() {
       <SearchOverlay />
       <CartDrawer />
       <QuickView />
+      <ComingSoonModal />
       <MobileMenu />
       <Toasts />
     </div>

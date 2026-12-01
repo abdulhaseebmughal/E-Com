@@ -9,9 +9,9 @@ const LOCAL = "/assets";
 const WP = "https://parkofideas.com/moderno/demo/wp-content/uploads/2023/04";
 
 export const FALLBACK_IMAGE =
-  "https://placehold.co/600x930/f3f3f3/9a9a9a?text=MODERNO";
+  "https://placehold.co/600x930/f3f3f3/9a9a9a?text=OSHALLO";
 
-export const placeholder = (w: number, h: number, label = "MODERNO") =>
+export const placeholder = (w: number, h: number, label = "OSHALLO") =>
   `https://placehold.co/${w}x${h}/f3f3f3/9a9a9a?text=${encodeURIComponent(label)}`;
 
 export const ASSETS = {
@@ -67,7 +67,7 @@ export const ASSETS = {
     `${LOCAL}/moderno-2726173801.jpg`,
     `${LOCAL}/ricky-2106631175.jpg`,
   ],
-  aboutHero: placeholder(1800, 900, "THE HOUSE OF MODERNO"),
+  aboutHero: placeholder(1800, 900, "THE HOUSE OF OSHALLO"),
   aboutEditorial: placeholder(900, 1100, "ATELIER"),
   team: [
     placeholder(480, 600, "TEAM 01"),
@@ -75,7 +75,7 @@ export const ASSETS = {
     placeholder(480, 600, "TEAM 03"),
     placeholder(480, 600, "TEAM 04"),
   ],
-  product: placeholder(600, 930, "MODERNO"),
+  product: placeholder(600, 930, "OSHALLO"),
 } as const;
 
 /** Supplied product image pairs, named by what each photo shows. Front = default, back = hover. */
@@ -271,6 +271,6 @@ export const imageForProduct = (
     const pair = IMAGE_PAIRS[assigned];
     return { front: pair.front, back: pair.back };
   }
-  const ph = placeholder(600, 930, fallbackLabel ? `MODERNO ${fallbackLabel}` : "MODERNO");
+  const ph = placeholder(600, 930, fallbackLabel ? `OSHALLO ${fallbackLabel}` : "OSHALLO");
   return { front: ph, back: ph };
 };

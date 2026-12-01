@@ -39,6 +39,7 @@ interface StoreState {
   menuOpen: boolean;
   quickViewId: string | null;
   filterOpen: boolean;
+  comingSoonOpen: boolean;
   toasts: Toast[];
   // cart
   addToCart: (product: Product, size: string, color?: string, qty?: number) => void;
@@ -60,6 +61,7 @@ interface StoreState {
   setMenuOpen: (open: boolean) => void;
   setQuickView: (id: string | null) => void;
   setFilterOpen: (open: boolean) => void;
+  setComingSoonOpen: (open: boolean) => void;
   toast: (message: string, tone?: "success" | "error") => void;
   dismissToast: (id: number) => void;
 }
@@ -78,6 +80,7 @@ export const useStore = create<StoreState>()(
       menuOpen: false,
       quickViewId: null,
       filterOpen: false,
+      comingSoonOpen: false,
       toasts: [],
 
       addToCart: (product, size, color, qty = 1) => {
@@ -140,6 +143,7 @@ export const useStore = create<StoreState>()(
       setMenuOpen: (open) => set({ menuOpen: open }),
       setQuickView: (id) => set({ quickViewId: id }),
       setFilterOpen: (open) => set({ filterOpen: open }),
+      setComingSoonOpen: (open) => set({ comingSoonOpen: open }),
 
       toast: (message, tone = "success") => {
         const id = ++toastSeed;
