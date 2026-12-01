@@ -41,23 +41,21 @@
         overflow: hidden;
         padding: 64px 20px;
       }
-      /* The photo is the left half of a two panel image, so the element is twice the
-         viewport wide and only its left half is visible. */
       .stage-photo {
         position: absolute;
         top: 0;
         left: 0;
-        width: 200%;
+        width: 100%;
         height: 100%;
         object-fit: cover;
-        object-position: 0% 12%;
+        object-position: 48% center;
         transform: scale(1.02);
         animation: settle 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
       }
       .stage-shade {
         position: absolute;
         inset: 0;
-        background: rgba(20, 16, 14, 0.72);
+        background: rgba(20, 16, 14, 0.08);
       }
       .content {
         position: relative;
@@ -71,10 +69,10 @@
       }
       h1 {
         margin: 0;
-        font-weight: 600;
-        font-size: clamp(40px, 7.4vw, 96px);
-        line-height: 1;
-        letter-spacing: -0.03em;
+        font-weight: 500;
+        font-size: clamp(38px, 7vw, 96px);
+        line-height: 1.02;
+        letter-spacing: -0.035em;
         text-transform: uppercase;
       }
       .lead {
@@ -181,10 +179,6 @@
         }
       }
       @media (max-width: 560px) {
-        .stage-photo {
-          width: 100%;
-          object-position: 18% 20%;
-        }
         .timer {
           gap: 10px;
         }
@@ -218,7 +212,7 @@
   </head>
   <body>
     <main class="stage">
-      <img class="stage-photo" src="/assets/ricky-2127760710.jpg" alt="" />
+      <img class="stage-photo" src="/popup/background.jpg" alt="" />
       <div class="stage-shade" aria-hidden="true"></div>
 
       <section class="content" aria-labelledby="title">
